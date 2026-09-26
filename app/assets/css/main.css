@@ -708,3 +708,7 @@ a {
   transition: none;
   cursor: grabbing;
 }
+.pack-action:not(:disabled),
+.home-controls .open-label:not(:disabled) {
+  cursor: pointer;
+}
