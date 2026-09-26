@@ -5,13 +5,32 @@ import { drawBooster } from './game'
 import { ownedCard, userState } from './dto'
 export async function openBooster(id: string) {
   return withUser(id, async (tx, user, now) => {
-    if (user.boostersCount < 1) throw createError({ statusCode: 409, statusMessage: 'Aucun booster disponible pour le moment.' })
+    if (user.boostersCount < 1)
+      throw createError({
+        statusCode: 409,
+        statusMessage: 'Aucun booster disponible pour le moment.',
+      })
     const definitions = await tx.card.findMany({ orderBy: { id: 'asc' } })
-    if (definitions.length < 3) throw createError({ statusCode: 503, statusMessage: 'Le jeu est en cours de préparation.' })
-    const drawn = drawBooster(definitions, () => randomInt(0, 2 ** 32) / 2 ** 32)
-    const updated = await tx.user.update({ where: { id }, data: { boostersCount: { decrement: 1 } } })
+    if (definitions.length < 3)
+      throw createError({
+        statusCode: 503,
+        statusMessage: 'Le jeu est en cours de préparation.',
+      })
+    const drawn = drawBooster(
+      definitions,
+      () => randomInt(0, 2 ** 32) / 2 ** 32,
+    )
+    const updated = await tx.user.update({
+      where: { id },
+      data: { boostersCount: { decrement: 1 } },
+    })
     const cards = []
-    for (const card of drawn) cards.push(ownedCard(await tx.collection.create({ data: { userId: id, ...card } })))
+    for (const card of drawn)
+      cards.push(
+        ownedCard(
+          await tx.collection.create({ data: { userId: id, ...card } }),
+        ),
+      )
     return { cards, user: userState(updated, now) }
   })
 }

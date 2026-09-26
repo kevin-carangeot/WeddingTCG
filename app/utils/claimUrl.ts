@@ -5,5 +5,7 @@ export function parseClaimUrl(value: string, origin: string): string | null {
     if (url.origin !== origin || url.pathname !== '/claim') return null
     const token = url.searchParams.get('token')
     return z.uuid().safeParse(token).success ? token : null
-  } catch { return null }
+  } catch {
+    return null
+  }
 }

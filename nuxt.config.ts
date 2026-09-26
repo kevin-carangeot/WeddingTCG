@@ -5,5 +5,16 @@ export default defineNuxtConfig({
   ssr: false,
   colorMode: { preference: 'dark', fallback: 'dark' },
   typescript: { strict: true },
-  app: { head: { htmlAttrs: { lang: 'fr' }, title: 'A & K — Les invités', meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }] } },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      title: 'A & K — Les invités',
+      meta: [
+        {
+          name: 'viewport',
+          content: 'width=device-width, initial-scale=1, viewport-fit=cover',
+        },
+      ],
+    },
+  },
 })

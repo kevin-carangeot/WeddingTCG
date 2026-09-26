@@ -1,11 +1,19 @@
 import type { CardDefinition } from '../../shared/types/game'
 export const HOUR = 3600000
-export function regenerateBoosters(stock: number, lastHour: number, now: number) {
+export function regenerateBoosters(
+  stock: number,
+  lastHour: number,
+  now: number,
+) {
   const currentHour = Math.floor(now / HOUR)
-  return { boostersCount: Math.min(5, stock + Math.max(0, currentHour - lastHour)), lastClaimedHour: Math.max(lastHour, currentHour) }
+  return {
+    boostersCount: Math.min(5, stock + Math.max(0, currentHour - lastHour)),
+    lastClaimedHour: Math.max(lastHour, currentHour),
+  }
 }
 export function drawBooster(cards: CardDefinition[], random: () => number) {
-  if (cards.length < 3) throw new Error('Au moins trois invités doivent être configurés.')
+  if (cards.length < 3)
+    throw new Error('Au moins trois invités doivent être configurés.')
   const pool = [...cards]
   const picked = Array.from({ length: 3 }, () => {
     const index = Math.floor(random() * pool.length)
