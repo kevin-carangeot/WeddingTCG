@@ -112,9 +112,16 @@ async function open() {
     </div>
     <UModal
       v-model:open="revealOpen"
+      fullscreen
+      :dismissible="false"
+      :close="false"
       title="Ouverture de votre booster"
       description="Révélez vos trois cartes une par une."
-      :ui="{ content: 'max-w-sm', header: 'sr-only' }"
+      :ui="{
+        content: 'reveal-fullscreen',
+        header: 'sr-only',
+        body: 'flex min-h-0 flex-1 items-center justify-center overflow-y-auto p-0',
+      }"
       ><template #body
         ><BoosterReveal
           :key="revealed[0]?.id"

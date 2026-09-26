@@ -52,25 +52,63 @@ it('shows the first card immediately, then advances only on click in API order',
   vi.useRealTimers()
 })
 
-it('allows revisiting revealed cards through dots without revealing future cards', async () => {
+async function swipe(
+  wrapper: ReturnType<typeof reveal>,
+  from: number,
+  to: number,
+  vertical = 0,
+) {
+  const area = wrapper.get('.reveal-card-space')
+  await area.trigger('pointerdown', {
+    clientX: from,
+    clientY: 100,
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
+  })
+  await area.trigger('pointerup', {
+    clientX: to,
+    clientY: 100 + vertical,
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
+  })
+}
+it('swipes only among revealed cards and next discovers the next unseen card', async () => {
   const wrapper = reveal()
-  const dots = () => wrapper.findAll('.reveal-dot')
-  expect(dots()).toHaveLength(3)
-  expect(dots()[1]!.attributes('disabled')).toBeDefined()
-  expect(dots()[2]!.attributes('disabled')).toBeDefined()
-  await dots()[2]!.trigger('click')
+  await swipe(wrapper, 180, 60)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
   await wrapper.get('button').trigger('click')
-  await dots()[0]!.trigger('click')
+  await swipe(wrapper, 60, 180)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
-  expect(dots()[0]!.attributes('aria-current')).toBe('true')
-  await dots()[1]!.trigger('click')
-  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
-  expect(dots()[2]!.attributes('disabled')).toBeDefined()
   await wrapper.get('button').trigger('click')
-  await dots()[0]!.trigger('click')
-  await dots()[2]!.trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  await swipe(wrapper, 60, 180)
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
   expect(wrapper.get('button').text()).toContain('Terminer')
+  await swipe(wrapper, 180, 60)
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  expect(wrapper.findAll('.reveal-dot')).toHaveLength(3)
+  expect(wrapper.findAll('button')).toHaveLength(1)
+  wrapper.unmount()
+})
+it('ignores taps and vertical swipes and allows accessible arrow key navigation', async () => {
+  const wrapper = reveal()
+  await wrapper.get('button').trigger('click')
+  await swipe(wrapper, 100, 110)
+  await swipe(wrapper, 60, 180, 200)
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await wrapper
+    .get('.reveal-card-space')
+    .trigger('keydown', { key: 'ArrowLeft' })
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
+  await wrapper
+    .get('.reveal-card-space')
+    .trigger('keydown', { key: 'ArrowRight' })
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await wrapper
+    .get('.reveal-card-space')
+    .trigger('keydown', { key: 'ArrowRight' })
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
   wrapper.unmount()
 })

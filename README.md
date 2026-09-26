@@ -29,7 +29,7 @@ Remplacer les entrées de `prisma/data/cards.json` par les invités réels, avec
 - 5 boosters au premier lancement; un nouveau booster à chaque heure pile, maximum 5 en réserve.
 - Un booster attribue 3 cartes différentes, avec un nombre illimité d'exemplaires entre les boosters.
 - 25 % de chance par booster d'obtenir une holographique, uniquement en troisième position.
-- Chaque carte est révélée par un clic; les cartes sont déjà enregistrées si la révélation est interrompue.
+- Le premier personnage apparaît directement; les deux suivants sont révélés au clic. Les cartes découvertes peuvent être revues par balayage dans un écran plein, puis « Terminer » permet de revenir à l’accueil. Les cartes sont enregistrées dès l’ouverture.
 - Les dons transfèrent un exemplaire avec sa variante via `/claim?token=…`. Un QR en attente peut être retrouvé en sélectionnant le même exemplaire. Fermer la modale ne révoque pas le don.
 
 ## Vérifications

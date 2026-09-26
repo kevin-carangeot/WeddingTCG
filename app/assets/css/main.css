@@ -441,6 +441,13 @@ a {
   text-align: center;
   padding: 8px 8px 16px;
 }
+.reveal-fullscreen .reveal-content {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+  padding: max(24px, env(safe-area-inset-top)) 24px
+    max(24px, env(safe-area-inset-bottom));
+}
 .serif-title {
   font-family: Georgia, serif;
   font-size: 26px;
@@ -656,31 +663,37 @@ a {
   background: currentColor;
   opacity: 0.55;
 }
+.reveal-card-space {
+  touch-action: pan-y;
+  user-select: none;
+}
+.reveal-card-space img {
+  -webkit-user-drag: none;
+}
+.reveal-card-space:focus-visible {
+  outline: 1px solid #ca8798;
+  outline-offset: 7px;
+  border-radius: 12px;
+}
 .reveal-dots {
   display: flex;
   justify-content: center;
-  margin-top: 8px;
+  gap: 12px;
+  margin: -5px 0 20px;
 }
 .reveal-dot {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-}
-.reveal-dot span {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: currentColor;
+  background: #ca8798;
   opacity: 0.45;
 }
-.reveal-dot.is-current span {
+.reveal-dot.is-current {
   opacity: 1;
-  box-shadow: 0 0 0 4px #ca87981a;
+  box-shadow: 0 0 0 3px #ca879815;
 }
-.reveal-dot:disabled span {
+.reveal-dot.is-hidden {
   background: transparent;
-  border: 1px solid currentColor;
+  border: 1px solid #ca8798;
   opacity: 0.3;
 }

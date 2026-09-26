@@ -13,20 +13,45 @@ const definition = computed(() =>
   props.definitions.find((card) => card.id === current.value?.cardId),
 )
 function advance() {
-  if (index.value < props.cards.length - 1) {
-    index.value++
-    revealedThrough.value = Math.max(revealedThrough.value, index.value)
+  if (revealedThrough.value < props.cards.length - 1) {
+    revealedThrough.value++
+    index.value = revealedThrough.value
   } else emit('close')
 }
 function revisit(position: number) {
-  if (position <= revealedThrough.value) index.value = position
+  if (position >= 0 && position <= revealedThrough.value) index.value = position
+}
+let gesture: { x: number; y: number; id: number } | null = null
+function beginSwipe(event: PointerEvent) {
+  if (event.button !== 0 || event.isPrimary === false) return
+  gesture = { x: event.clientX, y: event.clientY, id: event.pointerId }
+  ;(event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId)
+}
+function endSwipe(event: PointerEvent) {
+  if (!gesture || gesture.id !== event.pointerId) return
+  const dx = event.clientX - gesture.x
+  const dy = event.clientY - gesture.y
+  gesture = null
+  if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+    revisit(index.value + (dx < 0 ? 1 : -1))
+  }
 }
 </script>
 <template>
   <div class="reveal-content">
     <p class="eyebrow">VOTRE BOOSTER</p>
     <h2 class="serif-title">Vos cartes se dévoilent.</h2>
-    <div class="reveal-card-space">
+    <div
+      class="reveal-card-space"
+      tabindex="0"
+      role="group"
+      :aria-label="`Carte ${index + 1} sur ${cards.length}. Utilisez les flèches gauche et droite pour revoir les cartes découvertes.`"
+      @pointerdown="beginSwipe"
+      @pointerup="endSwipe"
+      @pointercancel="gesture = null"
+      @keydown.left.prevent="revisit(index - 1)"
+      @keydown.right.prevent="revisit(index + 1)"
+    >
       <Transition name="reveal" mode="out-in"
         ><GameCard
           v-if="current && definition"
@@ -38,26 +63,24 @@ function revisit(position: number) {
       ></Transition>
     </div>
     <p class="reveal-counter">{{ index + 1 }} / {{ cards.length }}</p>
+    <div class="reveal-dots" aria-hidden="true">
+      <span
+        v-for="(card, position) in cards"
+        :key="card.id"
+        class="reveal-dot"
+        :class="{
+          'is-current': position === index,
+          'is-hidden': position > revealedThrough,
+        }"
+      />
+    </div>
     <UButton
       size="xl"
       block
-      :label="index < cards.length - 1 ? 'Carte suivante' : 'Terminer'"
+      :label="
+        revealedThrough < cards.length - 1 ? 'Carte suivante' : 'Terminer'
+      "
       @click="advance"
     />
-    <nav class="reveal-dots" aria-label="Cartes déjà révélées">
-      <UButton
-        v-for="(card, position) in cards"
-        :key="card.id"
-        variant="link"
-        color="primary"
-        class="reveal-dot"
-        :class="{ 'is-current': position === index }"
-        :disabled="position > revealedThrough"
-        :aria-label="`Voir la carte ${position + 1}${position > revealedThrough ? ', pas encore révélée' : ''}`"
-        :aria-current="position === index ? 'true' : undefined"
-        @click="revisit(position)"
-        ><span aria-hidden="true"
-      /></UButton>
-    </nav>
   </div>
 </template>
