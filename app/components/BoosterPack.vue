@@ -69,7 +69,7 @@ defineExpose({ animate, resetAnimation })
             <span class="pack-names">Aurore &amp; Kévin</span>
             <span class="pack-date">10.10.2026</span>
           </div>
-          <span class="pack-count">3 CARTES</span>
+          <span class="pack-count">3 CARTES INVITÉS</span>
         </div>
         <div class="pack-seal bottom" />
       </div>

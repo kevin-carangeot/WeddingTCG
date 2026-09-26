@@ -68,7 +68,7 @@ async function open() {
     <div class="page-intro">
       <p class="eyebrow">UN JOUR UNIQUE. DES VISAGES INOUBLIABLES.</p>
       <h1 class="hero-title">Attrapez-les tous !</h1>
-      <p class="intro-copy">Ouvrez, rencontrez, partagez.</p>
+      <p class="intro-copy">Ouvrez, collectionnez, partagez.</p>
     </div>
     <BoosterPack
       ref="pack"
@@ -96,9 +96,11 @@ async function open() {
         @click="load"
         >Réessayer</UButton
       >
-      <div class="stock-line">
-        <span>Paquets disponibles</span
-        ><strong>{{ user?.boostersCount ?? '—' }} <span>/ 5</span></strong>
+      <div
+        class="stock-line"
+        :aria-label="`${user?.boostersCount ?? '—'} paquets disponibles sur 5`"
+      >
+        <strong>{{ user?.boostersCount ?? '—' }} <span>/ 5</span></strong>
       </div>
       <div class="countdown-line">
         <span>{{
