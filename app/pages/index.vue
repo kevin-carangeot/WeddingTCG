@@ -6,6 +6,19 @@ const { collection, refresh } = useCollection()
 const { formatted } = useCountdown()
 const loading = ref(true)
 const opening = ref(false)
+const pack = useTemplateRef('pack')
+const unavailable = computed(
+  () =>
+    loading.value ||
+    opening.value ||
+    !user.value ||
+    user.value.boostersCount === 0 ||
+    !!error.value,
+)
+let disposed = false
+onBeforeUnmount(() => {
+  disposed = true
+})
 const error = ref<string | null>(null)
 const revealOpen = ref(false)
 const revealed = ref<OwnedCard[]>([])
@@ -23,17 +36,20 @@ async function load() {
 }
 onMounted(load)
 async function open() {
-  if (opening.value) return
+  if (unavailable.value || revealOpen.value) return
   opening.value = true
   try {
-    const response = await api<BoosterResponse>('/api/boosters/open', {
-      method: 'POST',
-    })
+    const [response] = await Promise.all([
+      api<BoosterResponse>('/api/boosters/open', { method: 'POST' }),
+      pack.value?.animate(),
+    ])
+    if (disposed) return
     setUser(response.user)
     revealed.value = response.cards
     revealOpen.value = true
     if (collection.value) collection.value.items.unshift(...response.cards)
   } catch (e) {
+    if (disposed) return
     toast.add({
       title: 'Ouverture interrompue',
       description: errorMessage(e),
@@ -41,6 +57,7 @@ async function open() {
     })
     void load()
   } finally {
+    pack.value?.resetAnimation()
     opening.value = false
   }
 }
@@ -54,7 +71,12 @@ async function open() {
         Les invités deviennent des cartes.<br />Ouvrez, rencontrez, partagez.
       </p>
     </div>
-    <BoosterPack />
+    <BoosterPack
+      ref="pack"
+      :disabled="unavailable"
+      :opening="opening"
+      @open="open"
+    />
     <div class="home-controls">
       <UAlert v-if="error" color="error" :description="error" /><UButton
         v-if="error"
@@ -72,7 +94,7 @@ async function open() {
         block
         icon="i-lucide-sparkles"
         :loading="loading || opening"
-        :disabled="!user || user.boostersCount === 0 || !!error"
+        :disabled="unavailable"
         @click="open"
         >Ouvrir un Booster (3 Cartes)</UButton
       >
@@ -84,7 +106,6 @@ async function open() {
         }}</span
         ><time>{{ formatted }}</time>
       </div>
-      <p class="quiet-note">Une carte rare se cache peut-être à l’intérieur.</p>
     </div>
     <UModal
       v-model:open="revealOpen"
