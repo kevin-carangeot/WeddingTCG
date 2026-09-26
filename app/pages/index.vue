@@ -67,9 +67,7 @@ async function open() {
     <div class="page-intro">
       <p class="eyebrow">UN JOUR UNIQUE. DES VISAGES INOUBLIABLES.</p>
       <h1 class="hero-title">Attrapez-les tous !</h1>
-      <p class="intro-copy">
-        Les invités deviennent des cartes.<br />Ouvrez, rencontrez, partagez.
-      </p>
+      <p class="intro-copy">Ouvrez, rencontrez, partagez.</p>
     </div>
     <BoosterPack
       ref="pack"
