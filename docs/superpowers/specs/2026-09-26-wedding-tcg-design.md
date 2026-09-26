@@ -29,7 +29,7 @@ Routes : GET `/api/user`, GET `/api/collection`, POST `/api/boosters/open`, POST
 
 ## Boosters
 
-Une ouverture consomme atomiquement un booster et crée 3 exemplaires tirés uniformément avec remise dans le catalogue. Chaque exemplaire a indépendamment 10 % de chance d'être holographique. Aucun booster n'est consommé si le catalogue est vide. Les ouvertures concurrentes ne peuvent pas produire un stock négatif. Le serveur est la source de vérité.
+Une ouverture consomme atomiquement un booster et crée 3 exemplaires de cartes différentes, tirées uniformément sans remise dans le catalogue. Les trois `cardId` d'un même booster sont obligatoirement distincts, indépendamment de leur variante holographique. Le tirage ne tient pas compte de la collection du joueur : il peut obtenir à nouveau une carte lors d'un autre booster, et conserver des doublons, triplons ou davantage d'exemplaires. Chaque exemplaire a indépendamment 10 % de chance d'être holographique. Aucun booster n'est consommé si le catalogue contient moins de 3 cartes distinctes; l'API renvoie une erreur explicite. Les ouvertures concurrentes ne peuvent pas produire un stock négatif. Le serveur est la source de vérité.
 
 Le compte à rebours affiche le temps restant jusqu'à l'heure pile au format HH:MM:SS et obligatoirement 00:00:00 à stock plein. Au changement d'heure et au retour au premier plan, le client resynchronise le stock.
 
@@ -52,6 +52,6 @@ Une navigation mobile persistante relie accueil, collection et scan. Chargements
 
 ## Validation et livraison
 
-Initialiser Nuxt et ses outils, configurer PostgreSQL/Prisma et générer le schéma avant le front. Fournir migration, seed, `.env.example`, configuration PostgreSQL locale et README de démarrage. Vérifier formatage, lint, types et build. Tester les limites horaires, stock plein, création, ouverture atomique et dons concurrents sur PostgreSQL. Vérifier que la révélation n'avance jamais sans clic, qu'un clic révèle une seule carte et que la troisième mène à « Terminer ». Vérifier les vues mobiles et les états de caméra; le test réel du scanner nécessite une caméra et un contexte HTTPS ou localhost.
+Initialiser Nuxt et ses outils, configurer PostgreSQL/Prisma et générer le schéma avant le front. Fournir migration, seed, `.env.example`, configuration PostgreSQL locale et README de démarrage. Vérifier formatage, lint, types et build. Tester les limites horaires, stock plein, création, ouverture atomique et dons concurrents sur PostgreSQL. Vérifier que chaque booster contient exactement 3 `cardId` distincts, que plusieurs boosters peuvent créer plusieurs exemplaires d'une même carte et qu'un catalogue de moins de 3 cartes ne consomme aucun booster. Vérifier que la révélation n'avance jamais sans clic, qu'un clic révèle une seule carte et que la troisième mène à « Terminer ». Vérifier les vues mobiles et les états de caméra; le test réel du scanner nécessite une caméra et un contexte HTTPS ou localhost.
 
 Le dépôt local a pour origin `https://github.com/kevin-carangeot/WeddingTCG.git`. Publication et lecture distante nécessitent les droits GitHub correspondants. Aucun déploiement public n'est inclus.
