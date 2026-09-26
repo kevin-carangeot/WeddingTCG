@@ -261,7 +261,7 @@ a {
 }
 .countdown-line {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   gap: 10px;
   font-size: 11px;
   color: #938b92;
