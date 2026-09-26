@@ -6,7 +6,7 @@ const { identityError } = useUser()
     <div class="app-shell">
       <header class="site-header">
         <NuxtLink to="/" class="wordmark">A <span>&</span> K</NuxtLink
-        ><span class="header-caption">LE JEU DES INVITÉS</span
+        ><span class="header-caption">La collection des invités</span
         ><span class="header-dot" aria-hidden="true" />
       </header>
       <main id="main">
