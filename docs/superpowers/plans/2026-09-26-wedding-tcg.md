@@ -17,7 +17,7 @@
 - Stock initial de 5 boosters, régénération à chaque heure réelle, plafond de 5.
 - Trois cartes différentes par booster; exemplaires illimités entre boosters.
 - Au maximum une holographique, troisième position, probabilité de 25 % par booster.
-- Chaque révélation exige un clic. Aucun défilement automatique.
+- Le premier personnage apparaît directement; les deux suivants exigent chacun un clic. Aucun défilement automatique.
 - Boutons, modales et notifications via Nuxt UI.
 - Initialiser et générer Prisma avant de développer le front.
 
@@ -76,7 +76,7 @@
 - [x] Créer le plugin client d'identité avant les requêtes. Afficher une erreur explicite si le stockage local est inaccessible.
 - [x] Implémenter composables et synchronisation à l'heure pile, au retour visible et après mutations. Nettoyer timers et écouteurs. Tester le format HH:MM:SS, 00:00:00 à 5 et le décalage d'horloge client.
 - [x] Construire le thème sombre, navigation tactile et paquet CSS; déplacer le monogramme dans public/images.
-- [x] Tester le composant de révélation : aucune carte avant premier clic, une seule avance par clic, pas d'avance après écoulement du temps, ordre API conservé, Terminer après carte 3.
+- [x] Tester le composant de révélation : premier personnage visible immédiatement, une seule avance par clic ensuite, pas d'avance après écoulement du temps, ordre API conservé, Terminer après carte 3.
 - [x] Implémenter la révélation et les vues accueil/collection avec états de chargement et erreurs; verrouiller le bouton d'ouverture pendant la requête. Les cartes obtenues restent disponibles même si la révélation est fermée tôt.
 - [x] Vérifier les tests et les vues à 360 px et 390 px, navigation clavier et réduction des animations; commit.
 

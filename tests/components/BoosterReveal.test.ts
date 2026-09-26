@@ -8,7 +8,7 @@ const cards = [0, 1, 2].map((i) => ({
   acquiredAt: '',
   pendingGiftId: null,
 }))
-it('reveals one card per click, never advances automatically, preserves order', async () => {
+it('shows the first card immediately, then advances only on click in API order', async () => {
   vi.useFakeTimers()
   const wrapper = mount(BoosterReveal, {
     props: {
@@ -33,8 +33,8 @@ it('reveals one card per click, never advances automatically, preserves order', 
       },
     },
   })
-  expect(wrapper.find('[data-test="card"]').exists()).toBe(false)
-  await wrapper.get('button').trigger('click')
+  expect(wrapper.text()).toContain('1 / 3')
+  expect(wrapper.text()).not.toContain('Révéler la première carte')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
   await vi.advanceTimersByTimeAsync(10000)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')

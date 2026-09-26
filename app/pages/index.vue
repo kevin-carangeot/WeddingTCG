@@ -117,6 +117,7 @@ async function open() {
       :ui="{ content: 'max-w-sm', header: 'sr-only' }"
       ><template #body
         ><BoosterReveal
+          :key="revealed[0]?.id"
           :cards="revealed"
           :definitions="collection?.cards ?? []"
           @close="revealOpen = false" /></template

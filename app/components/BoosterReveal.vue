@@ -6,7 +6,7 @@ const props = defineProps<{
   definitions: CardDefinition[]
 }>()
 const emit = defineEmits<{ close: [] }>()
-const index = ref(-1)
+const index = ref(0)
 const current = computed(() => props.cards[index.value])
 const definition = computed(() =>
   props.definitions.find((card) => card.id === current.value?.cardId),
@@ -31,23 +31,11 @@ function advance() {
           <img src="/images/ak-monogramme.png" alt="Carte à révéler" /></div
       ></Transition>
     </div>
-    <p class="reveal-counter">
-      {{
-        index < 0
-          ? 'Trois invités vous attendent'
-          : `${index + 1} / ${cards.length}`
-      }}
-    </p>
+    <p class="reveal-counter">{{ index + 1 }} / {{ cards.length }}</p>
     <UButton
       size="xl"
       block
-      :label="
-        index < 0
-          ? 'Révéler la première carte'
-          : index < cards.length - 1
-            ? 'Carte suivante'
-            : 'Terminer'
-      "
+      :label="index < cards.length - 1 ? 'Carte suivante' : 'Terminer'"
       @click="advance"
     />
   </div>
