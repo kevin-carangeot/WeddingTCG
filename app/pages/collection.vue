@@ -4,6 +4,32 @@ const { collection, refresh } = useCollection()
 const loading = ref(true)
 const error = ref<string | null>(null)
 const selectedId = ref<string | null>(null)
+const sortBy = ref('alphabetical')
+const sortOptions = [
+  { label: 'Alphabétique', value: 'alphabetical' },
+  { label: 'Rareté', value: 'rarity' },
+  { label: 'Possédées', value: 'owned' },
+]
+const sortedCards = computed(() => {
+  const ownedIds = new Set(collection.value?.items.map((card) => card.cardId))
+  const holographicIds = new Set(
+    collection.value?.items
+      .filter((card) => card.isHolographic)
+      .map((card) => card.cardId),
+  )
+  return [...(collection.value?.cards ?? [])].sort((a, b) => {
+    if (sortBy.value === 'rarity') {
+      const rarityOrder =
+        Number(holographicIds.has(b.id)) - Number(holographicIds.has(a.id))
+      if (rarityOrder) return rarityOrder
+    }
+    if (sortBy.value === 'owned') {
+      const ownedOrder = Number(ownedIds.has(b.id)) - Number(ownedIds.has(a.id))
+      if (ownedOrder) return ownedOrder
+    }
+    return a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' })
+  })
+})
 const unique = computed(
   () => new Set(collection.value?.items.map((c) => c.cardId)).size,
 )
@@ -47,6 +73,15 @@ onMounted(load)
         {{ collection?.cards.length ?? '—' }} invités</span
       ><span>{{ collection?.items.length ?? 0 }} cartes</span>
     </div>
+    <div class="mb-6 flex items-center justify-end gap-3">
+      <label for="collection-sort" class="text-sm">Trier par</label>
+      <USelect
+        id="collection-sort"
+        v-model="sortBy"
+        :items="sortOptions"
+        class="w-40"
+      />
+    </div>
     <UAlert v-if="error" color="error" :description="error" /><UButton
       v-if="error"
       variant="outline"
@@ -58,7 +93,7 @@ onMounted(load)
     </div>
     <div v-else class="cards-grid">
       <div
-        v-for="card in collection?.cards"
+        v-for="card in sortedCards"
         :key="card.id"
         class="collection-card"
         :class="{ 'is-flipped': selectedId === card.id }"
