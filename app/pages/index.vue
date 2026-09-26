@@ -66,7 +66,7 @@ async function open() {
   <section class="home-page">
     <div class="page-intro">
       <p class="eyebrow">UN JOUR UNIQUE. DES VISAGES INOUBLIABLES.</p>
-      <h1 class="hero-title">Attrapez-les tous !</h1>
+      <h1 class="hero-title">La collection des invités</h1>
       <p class="intro-copy">
         Les invités deviennent des cartes.<br />Ouvrez, rencontrez, partagez.
       </p>
