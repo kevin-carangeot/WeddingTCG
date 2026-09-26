@@ -28,6 +28,15 @@ function nextCard() {
 }
 const dragX = ref(0)
 const dragging = ref(false)
+let suppressClick = false
+function clickCard() {
+  if (suppressClick) {
+    suppressClick = false
+    return
+  }
+  if (index.value === props.cards.length - 1) emit('close')
+  else nextCard()
+}
 let gesture: { x: number; y: number; id: number } | null = null
 function resetSwipe() {
   gesture = null
@@ -36,6 +45,7 @@ function resetSwipe() {
 }
 function beginSwipe(event: PointerEvent) {
   if (event.button !== 0 || event.isPrimary === false) return
+  suppressClick = false
   resetSwipe()
   gesture = { x: event.clientX, y: event.clientY, id: event.pointerId }
   ;(event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId)
@@ -59,6 +69,7 @@ function endSwipe(event: PointerEvent) {
   if (!gesture || gesture.id !== event.pointerId) return
   const dx = event.clientX - gesture.x
   const dy = event.clientY - gesture.y
+  suppressClick = dragging.value || Math.abs(dx) >= 8 || Math.abs(dy) >= 8
   resetSwipe()
   if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
     if (dx < 0) nextCard()
@@ -74,7 +85,8 @@ function endSwipe(event: PointerEvent) {
       class="reveal-card-space"
       tabindex="0"
       role="group"
-      :aria-label="`Carte ${index + 1} sur ${cards.length}. Utilisez les flèches gauche et droite pour parcourir les cartes.`"
+      :aria-label="`Carte ${index + 1} sur ${cards.length}. Cliquez pour passer à la carte suivante ou utilisez les flèches gauche et droite pour parcourir les cartes.`"
+      @click="clickCard"
       @pointerdown="beginSwipe"
       @pointermove="moveSwipe"
       @pointerup="endSwipe"

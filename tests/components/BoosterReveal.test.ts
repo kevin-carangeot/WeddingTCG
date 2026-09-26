@@ -74,6 +74,32 @@ async function swipe(
     button: 0,
   })
 }
+it('advances one card per card click, including after revisiting, and closes on the last card', async () => {
+  const wrapper = reveal()
+  await wrapper.get('[data-test="card"]').trigger('click')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await swipe(wrapper, 60, 180)
+  await wrapper.get('.reveal-card-space').trigger('click')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
+  await wrapper.get('[data-test="card"]').trigger('click')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await wrapper.get('[data-test="card"]').trigger('click')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  await wrapper.get('[data-test="card"]').trigger('click')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  expect(wrapper.emitted('close')).toHaveLength(1)
+  wrapper.unmount()
+})
+it('does not advance twice when a swipe is followed by a browser click', async () => {
+  const wrapper = reveal()
+  await swipe(wrapper, 180, 60)
+  await wrapper.get('.reveal-card-space').trigger('click')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await swipe(wrapper, 60, 180, 200)
+  await wrapper.get('.reveal-card-space').trigger('click')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  wrapper.unmount()
+})
 it('swipes forward to reveal the next card and backward to revisit cards', async () => {
   const wrapper = reveal()
   await swipe(wrapper, 180, 60)
