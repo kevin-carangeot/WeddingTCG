@@ -20,15 +20,15 @@ Ouvrir http://localhost:3000. PostgreSQL local écoute sur le port 5438. Le fich
 
 ## Invités
 
-Remplacer les entrées de `prisma/data/cards.json` par les invités réels, avec un identifiant stable et unique, un nom, une description et une URL d'image. Placer les photos dans `public/images/` et utiliser `/images/nom-du-fichier.jpg`. Au moins trois invités différents doivent être définis pour composer les boosters. Les huit invités et portraits SVG livrés sont des données de démonstration.
+Remplacer les entrées de `prisma/data/cards.json` par les invités réels, avec un identifiant stable et unique, un nom, une description et une URL d'image. Placer les photos dans `public/images/` et utiliser `/images/nom-du-fichier.jpg`. Au moins trois invités différents doivent être définis pour composer les paquets. Les huit invités et portraits SVG livrés sont des données de démonstration.
 
 `pnpm db:seed` synchronise les cartes par identifiant sans créer de doublons. Il ne supprime pas automatiquement les anciens invités : pour préparer une liste définitive, utiliser une nouvelle base avant l'événement. Ne changer aucun identifiant une fois le jeu commencé.
 
 ## Règles
 
-- 5 boosters au premier lancement; un nouveau booster à chaque heure pile, maximum 5 en réserve.
-- Un booster attribue 3 cartes différentes, avec un nombre illimité d'exemplaires entre les boosters.
-- 25 % de chance par booster d'obtenir une holographique, uniquement en troisième position.
+- 5 paquets au premier lancement; un nouveau paquet à chaque heure pile, maximum 5 en réserve.
+- Un paquet attribue 3 cartes différentes, avec un nombre illimité d'exemplaires entre les paquets.
+- 25 % de chance par paquet d'obtenir une holographique, uniquement en troisième position.
 - Le premier personnage apparaît directement; les deux suivants sont révélés au clic ou par balayage vers la gauche. Les cartes découvertes peuvent être revues par balayage dans un écran plein, puis « Terminer » permet de revenir à l’accueil. Les cartes sont enregistrées dès l’ouverture.
 - Les dons transfèrent un exemplaire avec sa variante via `/claim?token=…`. Un QR en attente peut être retrouvé en sélectionnant le même exemplaire. Fermer la modale ne révoque pas le don.
 
@@ -68,3 +68,17 @@ git push -u origin feat/wedding-tcg
 ```
 
 Aucun déploiement ni push forcé n'est effectué par ce projet.
+
+## Déploiement sur Vercel
+
+1. Pousser les changements et toutes les photos de `public/images/` sur GitHub.
+2. Importer le dépôt dans Vercel. Le fichier `vercel.json` sélectionne Nuxt et la commande `npm run build:vercel`. Utiliser Node.js 22.x et conserver le répertoire de sortie détecté par Nuxt.
+3. Créer une base PostgreSQL hébergée (par exemple via le Marketplace Vercel), puis définir `DATABASE_URL` dans les variables d’environnement **Production** du projet. Utiliser une URL PostgreSQL compatible avec `pg`, pas l’adresse locale de `.env.example`.
+4. Déployer : le client Prisma est généré, les migrations sont appliquées et les cartes de `prisma/data/cards.json` sont synchronisées avant la compilation Nuxt.
+5. Vérifier sur l’URL HTTPS publique : ouverture d’un paquet, collection, puis don par QR code sur deux téléphones.
+
+Une base neuve commence avec des collections vides et 5 paquets pour chaque nouveau joueur. Le seed importe uniquement les définitions de cartes ; il ne transfère pas les collections locales.
+
+Pour les déploiements **Preview**, renseigner une `DATABASE_URL` vers une base de test distincte. Les migrations et le seed ne sont pas exécutés automatiquement en Preview : initialiser cette base séparément avec `prisma migrate deploy` et `prisma db seed`. Ne pas partager la base de production avec les aperçus.
+
+Les QR codes utilisent le domaine courant. Utiliser une URL de production stable pour les invités ; les identités locales dans le navigateur ne sont pas transférées automatiquement de `localhost` vers ce domaine.

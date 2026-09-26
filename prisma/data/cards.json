@@ -1,50 +1,392 @@
 [
   {
-    "id": "demo-1",
-    "name": "Alexandre",
-    "description": "Invité de démonstration — à remplacer par votre invité.",
-    "imageUrl": "/images/guest-1.svg"
+    "id": "guest-roger",
+    "name": "Roger",
+    "description": "Grand-père de la mariée",
+    "imageUrl": "/images/roger-portrait.png"
   },
   {
-    "id": "demo-2",
+    "id": "guest-marie-claude",
+    "name": "Marie-Claude",
+    "description": "Grand-mère de la mariée",
+    "imageUrl": "/images/marie-claude.jpg"
+  },
+  {
+    "id": "guest-justine",
+    "name": "Justine",
+    "description": "Demoiselle d'honneur et Cousine du marié",
+    "imageUrl": "/images/justine-portrait.png"
+  },
+  {
+    "id": "guest-mathieu",
+    "name": "Mathieu",
+    "description": "Flower-men et Cousin du marié",
+    "imageUrl": "/images/mathieu.jpg"
+  },
+  {
+    "id": "guest-laura",
+    "name": "Laura",
+    "description": "Belle-cousine du marié",
+    "imageUrl": "/images/laura.jpg"
+  },
+  {
+    "id": "guest-lou-anne",
+    "name": "Lou-Anne",
+    "description": "Demoiselle d'honneur et Soeur de la mariée",
+    "imageUrl": "/images/lou-anne.jpg"
+  },
+  {
+    "id": "guest-aurelie",
+    "name": "Aurélie",
+    "description": "Cousine de la mariée",
+    "imageUrl": "/images/aurelie.jpg"
+  },
+  {
+    "id": "guest-franklyn",
+    "name": "Franklyn",
+    "description": "Ami des mariés - Les Jeannettois",
+    "imageUrl": "/images/franklyn-portrait.png"
+  },
+  {
+    "id": "guest-quentin-b",
+    "name": "Quentin B",
+    "description": "Cousin du marié",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-julien-p",
+    "name": "Julien P",
+    "description": "Ami des mariés - Les Jeannettois",
+    "imageUrl": "/images/julien-p-portrait.png"
+  },
+  {
+    "id": "guest-anais",
+    "name": "Anaïs",
+    "description": "Amie des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-ana",
+    "name": "Ana",
+    "description": "Amie des mariés - L'atelier n°8",
+    "imageUrl": "/images/ana-portrait.png"
+  },
+  {
+    "id": "guest-cirilo",
+    "name": "Cirilo",
+    "description": "Ami des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-sylvie",
+    "name": "Sylvie",
+    "description": "Tante du marié",
+    "imageUrl": "/images/sylvie-portrait.png"
+  },
+  {
+    "id": "guest-corine",
+    "name": "Corine",
+    "description": "Maman du marié",
+    "imageUrl": "/images/corine.jpg"
+  },
+  {
+    "id": "guest-laurent",
+    "name": "Laurent",
+    "description": "Papa du marié",
+    "imageUrl": "/images/laurent.jpg"
+  },
+  {
+    "id": "guest-christelle-r",
+    "name": "Christelle R",
+    "description": "Tante du marié",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-j-p",
+    "name": "J-P",
+    "description": "Conjoint de la maman de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-pierre-yves",
+    "name": "PYL",
+    "description": "Papa de la mariée",
+    "imageUrl": "/images/Pierre-Yves.jpg"
+  },
+  {
+    "id": "guest-carole",
+    "name": "Carole",
+    "description": "Conjointe du papa de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-christelle-g",
+    "name": "Christelle G",
+    "description": "Maman de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-jean-claude",
+    "name": "Jean-Claude",
+    "description": "Oncle du marié",
+    "imageUrl": "/images/jean-claude.jpg"
+  },
+  {
+    "id": "guest-valerie",
+    "name": "Valérie",
+    "description": "Tante du marié",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-didier",
+    "name": "Didier",
+    "description": "Oncle du marié",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-xavier",
+    "name": "Xavier",
+    "description": "Ami des mariés - Les Jeannettois",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-winona",
+    "name": "Winona",
+    "description": "Amie des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-carine",
+    "name": "Carine",
+    "description": "Tante de la mariée",
+    "imageUrl": "/images/carine.jpg"
+  },
+  {
+    "id": "guest-david",
+    "name": "David",
+    "description": "Oncle de la mariée",
+    "imageUrl": "/images/david.jpg"
+  },
+  {
+    "id": "guest-gabin",
+    "name": "Gabin",
+    "description": "Cousin de la mariée",
+    "imageUrl": "/images/gabin.jpg"
+  },
+  {
+    "id": "guest-olivia",
+    "name": "Olivia",
+    "description": "Amie des mariés - Les Jeannettois",
+    "imageUrl": "/images/olivia-portrait.png"
+  },
+  {
+    "id": "guest-flo",
+    "name": "Flo",
+    "description": "Ami des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-johanna-p",
+    "name": "Johanna P",
+    "description": "Amie des mariés - Les Jeannettois",
+    "imageUrl": "/images/johanna-p-portrait.png"
+  },
+  {
+    "id": "guest-eva",
+    "name": "Eva",
+    "description": "Officiante de cérémonie et Amie des mariés",
+    "imageUrl": "/images/eva.jpg"
+  },
+  {
+    "id": "guest-julie",
+    "name": "Julie",
+    "description": "Amie des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-margaux",
+    "name": "Margaux",
+    "description": "Officiante de cérémonie et Amie des mariés",
+    "imageUrl": "/images/margaux.jpeg"
+  },
+  {
+    "id": "guest-virgil",
+    "name": "Virgil",
+    "description": "Ami des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-nolwenn",
+    "name": "Nolwenn",
+    "description": "Témoin et Amie des mariés",
+    "imageUrl": "/images/nolwenn.jpeg"
+  },
+  {
+    "id": "guest-quentin-c",
+    "name": "Quentin C",
+    "description": "Ami des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-nahtan",
+    "name": "Nahtan",
+    "description": "Beau-frère de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-baptiste",
+    "name": "Baptiste",
+    "description": "Garçon d'honneur et Frère de la mariée",
+    "imageUrl": "/images/baptiste-portrait.png"
+  },
+  {
+    "id": "guest-joana",
+    "name": "Joana",
+    "description": "Belle-soeur de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-monique",
+    "name": "Monique",
+    "description": "Grand-mère de la mariée",
+    "imageUrl": "/images/monique.jpg"
+  },
+  {
+    "id": "guest-corinne",
+    "name": "Corinne",
+    "description": "Tante du marié",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-bruno",
+    "name": "Bruno",
+    "description": "Oncle du marié",
+    "imageUrl": "/images/bruno.jpg"
+  },
+  {
+    "id": "guest-hugo",
+    "name": "Hugo",
+    "description": "Flower-men et Cousin du marié",
+    "imageUrl": "/images/hugo.jpg"
+  },
+  {
+    "id": "guest-ghislaine",
+    "name": "Ghislaine",
+    "description": "Tante de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-marc",
+    "name": "Marc",
+    "description": "Oncle de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-charly",
+    "name": "Charly",
+    "description": "Ami des mariés - Les Brank's",
+    "imageUrl": "/images/charly-portrait.png"
+  },
+  {
+    "id": "guest-eugenie",
+    "name": "Eugénie",
+    "description": "Amie des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-anthony",
+    "name": "Anthony",
+    "description": "Ami des mariés - Les Brank's",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-melaine",
+    "name": "Mélaine",
+    "description": "Amie des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-tchan-tha",
+    "name": "Tchan-Tha",
+    "description": "Cousin de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-oceane",
+    "name": "Océane",
+    "description": "Belle-cousine de la mariée",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-julien-g",
+    "name": "Julien G",
+    "description": "Ami des mariés - Collège Louis Joseph Soulas",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-johanna-g",
+    "name": "Johanna G",
+    "description": "Ami des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
+  },
+  {
+    "id": "guest-jeremy",
+    "name": "Jérémy",
+    "description": "Garçon d'honneur et Cousin du marié",
+    "imageUrl": "/images/jeremy-portrait.png"
+  },
+  {
+    "id": "guest-sarah",
+    "name": "Sarah",
+    "description": "Témoin et Soeur du marié",
+    "imageUrl": "/images/sarah.jpg"
+  },
+  {
+    "id": "guest-camille",
     "name": "Camille",
-    "description": "Invité de démonstration — à remplacer par votre invité.",
-    "imageUrl": "/images/guest-2.svg"
+    "description": "Ami des mariés",
+    "imageUrl": "/images/guest-placeholder.svg"
   },
   {
-    "id": "demo-3",
-    "name": "Louise",
-    "description": "Invité de démonstration — à remplacer par votre invité.",
-    "imageUrl": "/images/guest-3.svg"
+    "id": "guest-marie",
+    "name": "Marie",
+    "description": "Témoin de la Mariée et Amie des mariés",
+    "imageUrl": "/images/marie.jpg"
   },
   {
-    "id": "demo-4",
-    "name": "Gabriel",
-    "description": "Invité de démonstration — à remplacer par votre invité.",
-    "imageUrl": "/images/guest-4.svg"
+    "id": "guest-romain",
+    "name": "Romain",
+    "description": "Témoin du Marié et Ami des mariés",
+    "imageUrl": "/images/romain.jpg"
   },
   {
-    "id": "demo-5",
-    "name": "Emma",
-    "description": "Invité de démonstration — à remplacer par votre invité.",
-    "imageUrl": "/images/guest-5.svg"
+    "id": "guest-kevin",
+    "name": "Kévin",
+    "description": "Marié",
+    "imageUrl": "/images/kevin.jpg"
   },
   {
-    "id": "demo-6",
-    "name": "Raphaël",
-    "description": "Invité de démonstration — à remplacer par votre invité.",
-    "imageUrl": "/images/guest-6.svg"
+    "id": "guest-aurore",
+    "name": "Aurore",
+    "description": "Mariée",
+    "imageUrl": "/images/aurore.jpeg"
   },
   {
-    "id": "demo-7",
-    "name": "Chloé",
-    "description": "Invité de démonstration — à remplacer par votre invité.",
-    "imageUrl": "/images/guest-7.svg"
+    "id": "guest-ohana",
+    "name": "Ohana",
+    "description": "Enfant préférée de la mariée",
+    "imageUrl": "/images/ohana.jpg"
   },
   {
-    "id": "demo-8",
-    "name": "Louis",
-    "description": "Invité de démonstration — à remplacer par votre invité.",
-    "imageUrl": "/images/guest-8.svg"
+    "id": "guest-nala",
+    "name": "Nala",
+    "description": "Enfant préférée du marié",
+    "imageUrl": "/images/nala.jpg"
+  },
+  {
+    "id": "guest-aurore-kevin",
+    "name": "Aurore & Kévin",
+    "description": "Les mariés",
+    "imageUrl": "/images/aurore-kevin.jpeg"
   }
 ]

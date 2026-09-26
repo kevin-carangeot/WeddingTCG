@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
-      title: 'A & K — Les invités',
+      title: 'A & K - La collection des invités',
       meta: [
         {
           name: 'viewport',

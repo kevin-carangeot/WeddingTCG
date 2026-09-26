@@ -8,13 +8,14 @@ const ids = [randomUUID(), randomUUID(), randomUUID()]
 let collectionId: string
 let giftId: string
 beforeAll(async () => {
+  const card = await prisma.card.findFirstOrThrow({ orderBy: { id: 'asc' } })
   for (const id of ids)
     await prisma.user.create({
       data: { id, lastClaimedHour: Math.floor(Date.now() / 3600000) },
     })
   collectionId = (
     await prisma.collection.create({
-      data: { userId: ids[0]!, cardId: 'demo-1' },
+      data: { userId: ids[0]!, cardId: card.id },
     })
   ).id
 })

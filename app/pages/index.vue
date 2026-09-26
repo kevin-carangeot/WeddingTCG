@@ -39,10 +39,11 @@ async function open() {
   if (unavailable.value || revealOpen.value) return
   opening.value = true
   try {
-    const [response] = await Promise.all([
-      api<BoosterResponse>('/api/boosters/open', { method: 'POST' }),
-      pack.value?.animate(),
-    ])
+    const response = await api<BoosterResponse>('/api/boosters/open', {
+      method: 'POST',
+    })
+    if (disposed) return
+    await pack.value?.animate(response.cards.some((card) => card.isHolographic))
     if (disposed) return
     setUser(response.user)
     revealed.value = response.cards
@@ -96,16 +97,16 @@ async function open() {
         >Réessayer</UButton
       >
       <div class="stock-line">
-        <span>Boosters disponibles</span
+        <span>Paquets disponibles</span
         ><strong>{{ user?.boostersCount ?? '—' }} <span>/ 5</span></strong>
       </div>
       <div class="countdown-line">
         <span>{{
           user?.boostersCount === 5
-            ? 'Votre réserve est pleine'
-            : 'Prochain booster dans'
+            ? 'Votre réserve de paquets est pleine'
+            : 'Prochain paquet dans'
         }}</span
-        ><time>{{ formatted }}</time>
+        ><time v-if="user && user.boostersCount < 5">{{ formatted }}</time>
       </div>
     </div>
     <UModal
@@ -113,7 +114,7 @@ async function open() {
       fullscreen
       :dismissible="false"
       :close="false"
-      title="Ouverture de votre booster"
+      title="Ouverture de votre paquet"
       description="Révélez vos trois cartes une par une."
       :ui="{
         content: 'reveal-fullscreen',

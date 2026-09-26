@@ -3,16 +3,20 @@ import { onBeforeUnmount, ref } from 'vue'
 const props = defineProps<{ disabled?: boolean; opening?: boolean }>()
 const emit = defineEmits<{ open: [] }>()
 const pack = ref<HTMLElement | null>(null)
+const animating = ref(false)
+const holoOpening = ref(false)
 let animation: Animation | undefined
 function open() {
   if (!props.disabled && !props.opening) emit('open')
 }
-async function animate() {
+async function animate(holographic = false) {
   if (
     !pack.value ||
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
     return
+  animating.value = true
+  holoOpening.value = holographic
   animation = pack.value.animate(
     [
       { transform: 'rotate(-5deg) scale(1)', opacity: 1 },
@@ -31,12 +35,17 @@ async function animate() {
 function resetAnimation() {
   animation?.cancel()
   animation = undefined
+  animating.value = false
+  holoOpening.value = false
 }
 onBeforeUnmount(resetAnimation)
 defineExpose({ animate, resetAnimation })
 </script>
 <template>
-  <div class="pack-stage" :class="{ 'is-opening': opening }">
+  <div
+    class="pack-stage"
+    :class="{ 'is-opening': animating, 'is-holo-opening': holoOpening }"
+  >
     <div class="pack-halo" />
     <UButton
       class="pack-action"
@@ -44,7 +53,7 @@ defineExpose({ animate, resetAnimation })
       color="neutral"
       :disabled="disabled || opening"
       :aria-busy="opening"
-      aria-label="Ouvrir le booster de trois cartes"
+      aria-label="Ouvrir le paquet de trois cartes"
       @click="open"
     >
       <div ref="pack" class="booster-pack">

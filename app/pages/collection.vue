@@ -1,22 +1,25 @@
 <script setup lang="ts">
-import type { CardDefinition } from '../../shared/types/game'
 import { errorMessage } from '../utils/errors'
 const { collection, refresh } = useCollection()
 const loading = ref(true)
 const error = ref<string | null>(null)
-const selected = ref<CardDefinition | null>(null)
-const giftOpen = ref(false)
+const selectedId = ref<string | null>(null)
 const unique = computed(
   () => new Set(collection.value?.items.map((c) => c.cardId)).size,
 )
 function copies(id: string) {
   return collection.value?.items.filter((c) => c.cardId === id) ?? []
 }
-function select(card: CardDefinition) {
-  if (copies(card.id).length) {
-    selected.value = card
-    giftOpen.value = true
-  }
+async function select(id: string) {
+  if (!copies(id).length) return
+  selectedId.value = id
+  await nextTick()
+  document.getElementById(`gift-back-${id}`)?.focus()
+}
+async function showFront(id: string) {
+  selectedId.value = null
+  await nextTick()
+  document.getElementById(`card-front-${id}`)?.focus()
 }
 async function load() {
   loading.value = true
@@ -54,36 +57,59 @@ onMounted(load)
       <USkeleton v-for="i in 6" :key="i" class="aspect-[3/4] rounded-xl" />
     </div>
     <div v-else class="cards-grid">
-      <UButton
+      <div
         v-for="card in collection?.cards"
         :key="card.id"
-        variant="link"
-        color="neutral"
-        :aria-label="`${card.name}, ${copies(card.id).length} exemplaires`"
-        :disabled="!copies(card.id).length"
-        class="card-button"
-        @click="select(card)"
-        ><GameCard
-          :card="card"
-          :locked="!copies(card.id).length"
-          :quantity="copies(card.id).length"
-          :holographic="copies(card.id).some((c) => c.isHolographic)"
-      /></UButton>
-    </div>
-    <p v-if="collection && !collection.items.length" class="empty-note">
-      Votre première rencontre vous attend.<br /><UButton
-        to="/"
-        variant="soft"
-        class="mt-4"
-        >Ouvrir un booster</UButton
+        class="collection-card"
+        :class="{ 'is-flipped': selectedId === card.id }"
       >
-    </p>
-    <GiftModal
-      v-if="selected"
-      v-model:open="giftOpen"
-      :card="selected"
-      :items="copies(selected.id)"
-      @claimed="load"
-    />
+        <div class="collection-card-turn">
+          <div
+            class="collection-card-front"
+            :inert="selectedId === card.id"
+            :aria-hidden="selectedId === card.id"
+          >
+            <UButton
+              :id="`card-front-${card.id}`"
+              variant="link"
+              color="neutral"
+              :aria-label="`${card.name}, ${copies(card.id).length} exemplaires`"
+              :disabled="!copies(card.id).length"
+              class="card-button"
+              @click="select(card.id)"
+            >
+              <GameCard
+                :card="card"
+                :locked="!copies(card.id).length"
+                :quantity="copies(card.id).length"
+                :holographic="copies(card.id).some((c) => c.isHolographic)"
+              />
+            </UButton>
+          </div>
+          <div
+            :id="`gift-back-${card.id}`"
+            class="collection-card-back"
+            :tabindex="selectedId === card.id ? 0 : -1"
+            role="group"
+            :aria-label="`Dos de la carte ${card.name}. Cliquez ou appuyez sur Entrée pour revenir au portrait.`"
+            :inert="selectedId !== card.id"
+            :aria-hidden="selectedId !== card.id"
+            @click="showFront(card.id)"
+            @keydown.enter.self.prevent="showFront(card.id)"
+            @keydown.space.self.prevent="showFront(card.id)"
+            @keydown.esc="showFront(card.id)"
+          >
+            <CardGiftBack
+              v-if="selectedId === card.id"
+              :open="true"
+              :card="card"
+              :items="copies(card.id)"
+              @update:open="showFront(card.id)"
+              @claimed="load"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 </template>

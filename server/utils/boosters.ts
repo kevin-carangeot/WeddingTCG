@@ -8,7 +8,7 @@ export async function openBooster(id: string) {
     if (user.boostersCount < 1)
       throw createError({
         statusCode: 409,
-        statusMessage: 'Aucun booster disponible pour le moment.',
+        statusMessage: 'Aucun paquet disponible pour le moment.',
       })
     const definitions = await tx.card.findMany({ orderBy: { id: 'asc' } })
     if (definitions.length < 3)

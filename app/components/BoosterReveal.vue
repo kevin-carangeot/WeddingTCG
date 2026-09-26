@@ -68,7 +68,7 @@ function endSwipe(event: PointerEvent) {
 </script>
 <template>
   <div class="reveal-content">
-    <p class="eyebrow">VOTRE BOOSTER</p>
+    <p class="eyebrow">VOTRE PAQUET</p>
     <h2 class="serif-title">Les invités font leur apparition.</h2>
     <div
       class="reveal-card-space"
@@ -89,12 +89,30 @@ function endSwipe(event: PointerEvent) {
           transform: `translateX(${dragX}px) rotate(${dragX * 0.025}deg)`,
         }"
       >
-        <Transition name="reveal" mode="out-in"
-          ><GameCard
+        <Transition name="reveal" mode="out-in" appear>
+          <div
             v-if="current && definition"
             :key="current.id"
-            :card="definition"
-            :holographic="current.isHolographic" />
+            class="reveal-card-frame"
+          >
+            <GameCard :card="definition" :holographic="current.isHolographic" />
+            <div
+              v-if="current.isHolographic"
+              class="reveal-holo-burst"
+              aria-hidden="true"
+            >
+              <span
+                v-for="spark in 12"
+                :key="spark"
+                class="reveal-holo-spark"
+                :style="{
+                  '--spark-angle': `${spark * 30}deg`,
+                  '--spark-delay': `${300 + (spark % 3) * 70}ms`,
+                }"
+                >✦</span
+              >
+            </div>
+          </div>
           <div v-else class="card-back">
             <img src="/images/ak-monogramme.png" alt="Carte à révéler" /></div
         ></Transition>

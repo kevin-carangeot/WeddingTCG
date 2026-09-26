@@ -167,3 +167,20 @@ it('follows a horizontal pointer movement and snaps back on cancellation or a sh
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
   wrapper.unmount()
 })
+
+it('adds the sparkle burst only when a holographic card is revealed', async () => {
+  const wrapper = reveal()
+  expect(wrapper.find('.reveal-holo-burst').exists()).toBe(false)
+  await wrapper.get('button').trigger('click')
+  expect(wrapper.find('.reveal-holo-burst').exists()).toBe(false)
+  await wrapper.get('button').trigger('click')
+  expect(wrapper.get('.reveal-holo-burst').attributes('aria-hidden')).toBe(
+    'true',
+  )
+  expect(wrapper.findAll('.reveal-holo-spark')).toHaveLength(12)
+  await wrapper
+    .get('.reveal-card-space')
+    .trigger('keydown', { key: 'ArrowLeft' })
+  expect(wrapper.find('.reveal-holo-burst').exists()).toBe(false)
+  wrapper.unmount()
+})

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const links = [
-  { to: '/', label: 'Boosters', icon: 'i-lucide-rectangle-vertical' },
+  { to: '/', label: 'Paquets', icon: 'i-lucide-playing-cards' },
   { to: '/collection', label: 'Collection', icon: 'i-lucide-book-open' },
   { to: '/scan', label: 'Scanner', icon: 'i-lucide-camera' },
 ]

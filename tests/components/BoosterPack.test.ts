@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import BoosterPack from '../../app/components/BoosterPack.vue'
 const options = {
@@ -25,4 +25,31 @@ it('opens from its button and blocks clicks when unavailable or already opening'
   await wrapper.get('button').trigger('click')
   expect(wrapper.emitted('open')).toHaveLength(1)
   wrapper.unmount()
+})
+
+it('adds a special halo only for a pack containing a holographic card and clears it afterwards', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false }))
+  const cancel = vi.fn()
+  const animate = vi.spyOn(HTMLElement.prototype, 'animate').mockReturnValue({
+    finished: Promise.resolve(),
+    cancel,
+  } as unknown as Animation)
+  const wrapper = mount(BoosterPack, options)
+  const pack = wrapper.vm as unknown as {
+    animate: (holo?: boolean) => Promise<void>
+    resetAnimation: () => void
+  }
+  try {
+    await pack.animate(true)
+    expect(wrapper.classes()).toContain('is-holo-opening')
+    pack.resetAnimation()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.classes()).not.toContain('is-holo-opening')
+    await pack.animate(false)
+    expect(wrapper.classes()).not.toContain('is-holo-opening')
+  } finally {
+    wrapper.unmount()
+    animate.mockRestore()
+    vi.unstubAllGlobals()
+  }
 })
