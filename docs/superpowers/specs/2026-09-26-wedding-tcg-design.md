@@ -13,7 +13,7 @@ Le monogramme existant sera déplacé vers `public/images/ak-monogramme.png`. Le
 ## Données
 
 - User : id UUID, createdAt, lastClaimedHour entier, boostersCount entier entre 0 et 5.
-- Card : id chaîne, name, description texte et imageUrl. Catalogue commun à tous.
+- Card : id chaîne, name, description texte et imageUrl. Liste commune des cartes possibles représentant les invités, sans stock ni limite d'exemplaires.
 - Collection : id UUID, userId, cardId, isHolographic et acquiredAt. Chaque ligne représente un exemplaire; les doublons sont autorisés.
 - Gift : id UUID, collectionId, giverId, status PENDING ou CLAIMED, createdAt.
 
@@ -29,11 +29,11 @@ Routes : GET `/api/user`, GET `/api/collection`, POST `/api/boosters/open`, POST
 
 ## Boosters
 
-Une ouverture consomme atomiquement un booster et crée 3 exemplaires de cartes différentes, tirées uniformément sans remise dans le catalogue. Les trois `cardId` d'un même booster sont obligatoirement distincts, indépendamment de leur variante holographique. Le tirage ne tient pas compte de la collection du joueur : il peut obtenir à nouveau une carte lors d'un autre booster, et conserver des doublons, triplons ou davantage d'exemplaires.
+Une ouverture consomme atomiquement un booster et crée 3 exemplaires de cartes différentes, tirées uniformément dans la liste des invités. Les trois `cardId` d'un même booster sont obligatoirement distincts, indépendamment de leur variante holographique. L'exclusion d'une carte tirée s'applique uniquement aux deux autres positions du même booster. La liste est intégralement disponible à chaque nouvelle ouverture : les tirages ne retirent aucune carte du jeu et aucun stock global de cartes n'existe. Le nombre d'exemplaires créés est illimité; seule la disponibilité des boosters limite les ouvertures. Le tirage ne tient pas compte de la collection du joueur : il peut obtenir à nouveau une carte lors d'un autre booster, et conserver des doublons, triplons ou davantage d'exemplaires.
 
 Un booster contient au maximum une carte holographique, obligatoirement en troisième et dernière position de révélation. Un seul tirage par booster détermine avec 25 % de probabilité si la troisième carte est holographique. Les deux premières sont toujours normales. Les trois identités étant tirées uniformément, chaque identité sélectionnée a 1/12 (environ 8,33 %) de chance d'être la carte holographique avant attribution des positions; les probabilités ne sont pas indépendantes. L'API renvoie les exemplaires dans l'ordre de révélation et le client conserve cet ordre.
 
-Aucun booster n'est consommé si le catalogue contient moins de 3 cartes distinctes; l'API renvoie une erreur explicite. Les ouvertures concurrentes ne peuvent pas produire un stock négatif. Le serveur est la source de vérité.
+Aucun booster n'est consommé si la liste des invités est mal configurée et contient moins de 3 cartes distinctes; l'API renvoie une erreur explicite, car trois cartes différentes sont nécessaires pour former un booster. Il ne s'agit pas d'un épuisement de cartes. Les ouvertures concurrentes ne peuvent pas produire un stock de boosters négatif. Le serveur est la source de vérité.
 
 Le compte à rebours affiche le temps restant jusqu'à l'heure pile au format HH:MM:SS et obligatoirement 00:00:00 à stock plein. Au changement d'heure et au retour au premier plan, le client resynchronise le stock.
 
