@@ -293,11 +293,10 @@ a {
 }
 .nav-item {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 10px;
-  min-width: 80px;
-  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 48px;
   border-radius: 12px;
 }
 .collection-page {
