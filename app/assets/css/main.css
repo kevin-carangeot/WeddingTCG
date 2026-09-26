@@ -205,29 +205,14 @@ a {
   opacity: 0.8;
 }
 .pack-monogram {
-  width: 140px;
-  height: 142px;
+  width: 190px;
+  height: 210px;
+  flex-shrink: 0;
   object-fit: contain;
-  margin: 8px 0 3px;
+  margin: auto 0;
   mix-blend-mode: multiply;
 }
-.pack-title {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-style: italic;
-}
-.pack-rule {
-  height: 1px;
-  width: 25px;
-  background: #60213750;
-  margin: 10px 0;
-}
-.pack-subtitle {
-  font-size: 5.5px;
-  letter-spacing: 1.1px;
-}
 .pack-count {
-  margin-top: auto;
   font-size: 7px;
   letter-spacing: 1.5px;
 }
@@ -574,9 +559,6 @@ a {
   .booster-pack {
     width: 210px;
     height: 328px;
-  }
-  .pack-monogram {
-    margin-top: 20px;
   }
   .header-caption {
     font-size: 10px;

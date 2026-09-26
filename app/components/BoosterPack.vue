@@ -10,10 +10,7 @@
           alt="Monogramme A et K"
           class="pack-monogram"
         />
-        <div class="pack-title">Les invités</div>
-        <div class="pack-rule" />
-        <span class="pack-subtitle">DES RENCONTRES À COLLECTIONNER</span
-        ><span class="pack-count">3 CARTES · 1 SOUVENIR</span>
+        <span class="pack-count">3 CARTES</span>
       </div>
       <div class="pack-seal bottom" />
     </div>
