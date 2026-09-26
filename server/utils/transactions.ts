@@ -7,17 +7,16 @@ export async function withUser<T>(
 ): Promise<T> {
   return prisma.$transaction(
     async (tx) => {
-      const now = Date.now()
-      await tx.user.upsert({
-        where: { id },
-        create: {
+      await tx.user.createMany({
+        data: {
           id,
-          lastClaimedHour: Math.floor(now / HOUR),
+          lastClaimedHour: Math.floor(Date.now() / HOUR),
           boostersCount: 5,
         },
-        update: {},
+        skipDuplicates: true,
       })
       await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${id}::uuid FOR UPDATE`
+      const now = Date.now()
       const current = await tx.user.findUniqueOrThrow({ where: { id } })
       const user = await tx.user.update({
         where: { id },
