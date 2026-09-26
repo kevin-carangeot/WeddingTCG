@@ -43,7 +43,7 @@ La révélation est manuelle : après l'ouverture du paquet, un bouton « Révé
 
 Un joueur sélectionne un exemplaire détenu. Le serveur vérifie son propriétaire et le réserve dans un Gift PENDING. Une deuxième demande pour cet exemplaire réutilise le don existant. Le QR contient l'URL du site `/claim?token=UUID_GIFT`. Polling toutes les 2,5 secondes tant que la modale est visible, arrêté à sa fermeture ou après réclamation.
 
-La réclamation valide le don et interdit le don à soi-même. Dans une transaction, elle vérifie PENDING et la propriété actuelle, transfère l'exemplaire au destinataire et marque CLAIMED. Deux destinataires concurrents ne peuvent pas recevoir le même exemplaire. Une répétition par le destinataire effectif est idempotente. Les dons invalides ou déjà réclamés par un autre joueur ne modifient aucune donnée.
+La réclamation valide le don et interdit le don à soi-même. Dans une transaction, elle vérifie PENDING et la propriété actuelle, transfère l'exemplaire au destinataire et marque CLAIMED. Deux destinataires concurrents ne peuvent pas recevoir le même exemplaire. Si le don est déjà CLAIMED et que le demandeur détient encore l'exemplaire, la requête renvoie un succès sans nouveau transfert; sinon elle renvoie une erreur de don déjà réclamé. Le schéma ne mémorise pas le destinataire historique : après un nouveau don de cet exemplaire, le premier destinataire ne peut plus réclamer l'ancien lien. Les dons invalides ou déjà réclamés par un autre joueur ne modifient aucune donnée.
 
 ## Écrans
 
