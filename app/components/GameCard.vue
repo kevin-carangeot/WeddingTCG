@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { CardDefinition } from '../../shared/types/game'
+import cardImages from '../assets/card-images.json'
+const optimizedImages: Record<string, string> = cardImages
 const props = defineProps<{
   card: CardDefinition
   holographic?: boolean
@@ -60,6 +62,7 @@ function resetReflection(event: PointerEvent) {
     <div class="card-image">
       <img
         :src="locked ? '/images/guest-placeholder.svg' : card.imageUrl"
+        :srcset="locked ? undefined : optimizedImages[card.imageUrl]"
         :alt="locked ? 'Invité à découvrir' : card.name"
         loading="lazy"
       />
