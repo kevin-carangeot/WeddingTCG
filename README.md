@@ -73,12 +73,12 @@ Aucun déploiement ni push forcé n'est effectué par ce projet.
 
 1. Pousser les changements et toutes les photos de `public/images/` sur GitHub.
 2. Importer le dépôt dans Vercel. Le fichier `vercel.json` sélectionne Nuxt et la commande `npm run build:vercel`. Utiliser Node.js 22.x et conserver le répertoire de sortie détecté par Nuxt.
-3. Créer une base PostgreSQL hébergée (par exemple via le Marketplace Vercel), puis définir `DATABASE_URL` dans les variables d’environnement **Production** du projet. Utiliser une URL PostgreSQL compatible avec `pg`, pas l’adresse locale de `.env.example`.
+3. Créer une base PostgreSQL hébergée (par exemple via le Marketplace Vercel), puis connecter la base au projet pour obtenir `DATABASE_POSTGRES_URL` dans les variables d’environnement **Production**. `DATABASE_URL` reste acceptée en secours pour le développement local. Utiliser une URL PostgreSQL compatible avec `pg`, pas l’adresse locale de `.env.example`.
 4. Déployer : le client Prisma est généré, les migrations sont appliquées et les cartes de `prisma/data/cards.json` sont synchronisées avant la compilation Nuxt.
 5. Vérifier sur l’URL HTTPS publique : ouverture d’un paquet, collection, puis don par QR code sur deux téléphones.
 
 Une base neuve commence avec des collections vides et 5 paquets pour chaque nouveau joueur. Le seed importe uniquement les définitions de cartes ; il ne transfère pas les collections locales.
 
-Pour les déploiements **Preview**, renseigner une `DATABASE_URL` vers une base de test distincte. Les migrations et le seed ne sont pas exécutés automatiquement en Preview : initialiser cette base séparément avec `prisma migrate deploy` et `prisma db seed`. Ne pas partager la base de production avec les aperçus.
+Pour les déploiements **Preview**, renseigner `DATABASE_POSTGRES_URL` (ou `DATABASE_URL`) vers une base de test distincte. Les migrations et le seed ne sont pas exécutés automatiquement en Preview : initialiser cette base séparément avec `prisma migrate deploy` et `prisma db seed`. Ne pas partager la base de production avec les aperçus.
 
 Les QR codes utilisent le domaine courant. Utiliser une URL de production stable pour les invités ; les identités locales dans le navigateur ne sont pas transférées automatiquement de `localhost` vers ce domaine.

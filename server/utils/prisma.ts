@@ -4,6 +4,9 @@ const globalDb = globalThis as unknown as { weddingPrisma?: PrismaClient }
 export const prisma =
   globalDb.weddingPrisma ??
   new PrismaClient({
-    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+    adapter: new PrismaPg({
+      connectionString:
+        process.env.DATABASE_POSTGRES_URL || process.env.DATABASE_URL,
+    }),
   })
 if (process.env.NODE_ENV !== 'production') globalDb.weddingPrisma = prisma
