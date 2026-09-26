@@ -89,6 +89,14 @@ async function open() {
         <span>Boosters disponibles</span
         ><strong>{{ user?.boostersCount ?? '—' }} <span>/ 5</span></strong>
       </div>
+      <div class="countdown-line">
+        <span>{{
+          user?.boostersCount === 5
+            ? 'Votre réserve est pleine'
+            : 'Prochain booster dans'
+        }}</span
+        ><time>{{ formatted }}</time>
+      </div>
       <UButton
         size="xl"
         block
@@ -98,14 +106,6 @@ async function open() {
         @click="open"
         >Ouvrir un Booster (3 Cartes)</UButton
       >
-      <div class="countdown-line">
-        <span>{{
-          user?.boostersCount === 5
-            ? 'Votre réserve est pleine'
-            : 'Prochain booster dans'
-        }}</span
-        ><time>{{ formatted }}</time>
-      </div>
     </div>
     <UModal
       v-model:open="revealOpen"

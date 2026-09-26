@@ -265,7 +265,7 @@ a {
   gap: 10px;
   font-size: 11px;
   color: #938b92;
-  margin-top: 18px;
+  margin: -4px 0 20px;
 }
 .countdown-line time {
   font-variant-numeric: tabular-nums;
