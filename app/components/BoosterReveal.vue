@@ -7,13 +7,19 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ close: [] }>()
 const index = ref(0)
+const revealedThrough = ref(0)
 const current = computed(() => props.cards[index.value])
 const definition = computed(() =>
   props.definitions.find((card) => card.id === current.value?.cardId),
 )
 function advance() {
-  if (index.value < props.cards.length - 1) index.value++
-  else emit('close')
+  if (index.value < props.cards.length - 1) {
+    index.value++
+    revealedThrough.value = Math.max(revealedThrough.value, index.value)
+  } else emit('close')
+}
+function revisit(position: number) {
+  if (position <= revealedThrough.value) index.value = position
 }
 </script>
 <template>
@@ -38,5 +44,20 @@ function advance() {
       :label="index < cards.length - 1 ? 'Carte suivante' : 'Terminer'"
       @click="advance"
     />
+    <nav class="reveal-dots" aria-label="Cartes déjà révélées">
+      <UButton
+        v-for="(card, position) in cards"
+        :key="card.id"
+        variant="link"
+        color="primary"
+        class="reveal-dot"
+        :class="{ 'is-current': position === index }"
+        :disabled="position > revealedThrough"
+        :aria-label="`Voir la carte ${position + 1}${position > revealedThrough ? ', pas encore révélée' : ''}`"
+        :aria-current="position === index ? 'true' : undefined"
+        @click="revisit(position)"
+        ><span aria-hidden="true"
+      /></UButton>
+    </nav>
   </div>
 </template>

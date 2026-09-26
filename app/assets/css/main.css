@@ -656,3 +656,31 @@ a {
   background: currentColor;
   opacity: 0.55;
 }
+.reveal-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+.reveal-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.reveal-dot span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+.reveal-dot.is-current span {
+  opacity: 1;
+  box-shadow: 0 0 0 4px #ca87981a;
+}
+.reveal-dot:disabled span {
+  background: transparent;
+  border: 1px solid currentColor;
+  opacity: 0.3;
+}
