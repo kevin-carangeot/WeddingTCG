@@ -33,7 +33,7 @@ Une ouverture consomme atomiquement un booster et crée 3 exemplaires de cartes 
 
 Un booster contient au maximum une carte holographique, obligatoirement en troisième et dernière position de révélation. Un seul tirage par booster détermine avec 25 % de probabilité si la troisième carte est holographique. Les deux premières sont toujours normales. Les trois identités étant tirées uniformément, chaque identité sélectionnée a 1/12 (environ 8,33 %) de chance d'être la carte holographique avant attribution des positions; les probabilités ne sont pas indépendantes. L'API renvoie les exemplaires dans l'ordre de révélation et le client conserve cet ordre.
 
-Aucun booster n'est consommé si la liste des invités est mal configurée et contient moins de 3 cartes distinctes; l'API renvoie une erreur explicite, car trois cartes différentes sont nécessaires pour former un booster. Il ne s'agit pas d'un épuisement de cartes. Les ouvertures concurrentes ne peuvent pas produire un stock de boosters négatif. Le serveur est la source de vérité.
+Le seed doit définir au moins trois invités différents pour permettre la composition des boosters. Aucun stock de cartes ne limite les tirages. Les ouvertures concurrentes ne peuvent pas produire un stock de boosters négatif. Le serveur est la source de vérité.
 
 Le compte à rebours affiche le temps restant jusqu'à l'heure pile au format HH:MM:SS et obligatoirement 00:00:00 à stock plein. Au changement d'heure et au retour au premier plan, le client resynchronise le stock.
 
@@ -48,7 +48,7 @@ La réclamation valide le don et interdit le don à soi-même. Dans une transact
 ## Écrans
 
 - `/` : paquet central, bouton « Ouvrir un Booster (3 Cartes) », stock X / 5, décompte et révélation des cartes.
-- `/collection` : catalogue complet, cartes manquantes verrouillées et grisées, quantité et variante holographique visibles. Une modale permet de choisir l'exemplaire à donner et d'afficher le QR.
+- `/collection` : toutes les cartes des invités, cartes manquantes verrouillées et grisées, quantité et variante holographique visibles. Une modale permet de choisir l'exemplaire à donner et d'afficher le QR.
 - `/scan` : activation explicite de la caméra, traitement des refus de permission et arrêt de la caméra à la sortie. Seules les URL de réclamation du site courant sont acceptées.
 - `/claim` : traitement automatique puis redirection vers la collection avec notification de succès. Erreur lisible et navigation de secours si le token est invalide.
 
@@ -56,6 +56,6 @@ Une navigation mobile persistante relie accueil, collection et scan. Chargements
 
 ## Validation et livraison
 
-Initialiser Nuxt et ses outils, configurer PostgreSQL/Prisma et générer le schéma avant le front. Fournir migration, seed, `.env.example`, configuration PostgreSQL locale et README de démarrage. Vérifier formatage, lint, types et build. Tester les limites horaires, stock plein, création, ouverture atomique et dons concurrents sur PostgreSQL. Vérifier que chaque booster contient exactement 3 `cardId` distincts, que plusieurs boosters peuvent créer plusieurs exemplaires d'une même carte et qu'un catalogue de moins de 3 cartes ne consomme aucun booster. Avec une source aléatoire contrôlée, tester le seuil de 25 %, l'absence de cartes holographiques aux deux premières positions et le maximum d'une par booster. Vérifier que la révélation n'avance jamais sans clic, qu'un clic révèle une seule carte, que le client conserve l'ordre fourni par l'API et que la troisième mène à « Terminer ». Vérifier les vues mobiles et les états de caméra; le test réel du scanner nécessite une caméra et un contexte HTTPS ou localhost.
+Initialiser Nuxt et ses outils, configurer PostgreSQL/Prisma et générer le schéma avant le front. Fournir migration, seed, `.env.example`, configuration PostgreSQL locale et README de démarrage. Vérifier formatage, lint, types et build. Tester les limites horaires, stock plein, création, ouverture atomique et dons concurrents sur PostgreSQL. Vérifier que chaque booster contient exactement 3 `cardId` distincts, que plusieurs boosters peuvent créer plusieurs exemplaires d'une même carte et que les tirages successifs ne réduisent jamais la liste des cartes disponibles. Avec une source aléatoire contrôlée, tester le seuil de 25 %, l'absence de cartes holographiques aux deux premières positions et le maximum d'une par booster. Vérifier que la révélation n'avance jamais sans clic, qu'un clic révèle une seule carte, que le client conserve l'ordre fourni par l'API et que la troisième mène à « Terminer ». Vérifier les vues mobiles et les états de caméra; le test réel du scanner nécessite une caméra et un contexte HTTPS ou localhost.
 
 Le dépôt local a pour origin `https://github.com/kevin-carangeot/WeddingTCG.git`. Publication et lecture distante nécessitent les droits GitHub correspondants. Aucun déploiement public n'est inclus.
