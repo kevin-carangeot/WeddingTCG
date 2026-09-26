@@ -19,7 +19,7 @@ function advance() {
 <template>
   <div class="reveal-content">
     <p class="eyebrow">VOTRE BOOSTER</p>
-    <h2 class="serif-title">Une nouvelle rencontre.</h2>
+    <h2 class="serif-title">Vos cartes se dévoilent.</h2>
     <div class="reveal-card-space">
       <Transition name="reveal" mode="out-in"
         ><GameCard
