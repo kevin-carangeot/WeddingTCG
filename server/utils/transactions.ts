@@ -1,6 +1,6 @@
 import type { Prisma, User } from '../../app/generated/prisma/client'
 import { prisma } from './prisma'
-import { HOUR, regenerateBoosters } from './game'
+import { BOOSTER_INTERVAL, regenerateBoosters } from './game'
 export async function withUser<T>(
   id: string,
   action: (tx: Prisma.TransactionClient, user: User, now: number) => Promise<T>,
@@ -10,7 +10,7 @@ export async function withUser<T>(
       await tx.user.createMany({
         data: {
           id,
-          lastClaimedHour: Math.floor(Date.now() / HOUR),
+          lastClaimedInterval: Math.floor(Date.now() / BOOSTER_INTERVAL),
           boostersCount: 5,
         },
         skipDuplicates: true,
@@ -22,7 +22,7 @@ export async function withUser<T>(
         where: { id },
         data: regenerateBoosters(
           current.boostersCount,
-          current.lastClaimedHour,
+          current.lastClaimedInterval,
           now,
         ),
       })

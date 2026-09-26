@@ -12,7 +12,7 @@ enum GiftStatus {
 model User {
   id String @id @db.Uuid
   createdAt DateTime @default(now())
-  lastClaimedHour Int
+  lastClaimedInterval Int
   boostersCount Int @default(5)
   collection Collection[]
   gifts Gift[]

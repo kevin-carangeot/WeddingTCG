@@ -1,14 +1,17 @@
 import type { CardDefinition } from '../../shared/types/game'
-export const HOUR = 3600000
+export const BOOSTER_INTERVAL = 15 * 60 * 1000
 export function regenerateBoosters(
   stock: number,
-  lastHour: number,
+  lastInterval: number,
   now: number,
 ) {
-  const currentHour = Math.floor(now / HOUR)
+  const currentInterval = Math.floor(now / BOOSTER_INTERVAL)
   return {
-    boostersCount: Math.min(5, stock + Math.max(0, currentHour - lastHour)),
-    lastClaimedHour: Math.max(lastHour, currentHour),
+    boostersCount: Math.min(
+      5,
+      stock + Math.max(0, currentInterval - lastInterval),
+    ),
+    lastClaimedInterval: Math.max(lastInterval, currentInterval),
   }
 }
 export function drawBooster(cards: CardDefinition[], random: () => number) {

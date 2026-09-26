@@ -26,7 +26,7 @@ Remplacer les entrées de `prisma/data/cards.json` par les invités réels, avec
 
 ## Règles
 
-- 5 paquets au premier lancement; un nouveau paquet à chaque heure pile, maximum 5 en réserve.
+- 5 paquets au premier lancement; un nouveau paquet toutes les 15 minutes (:00, :15, :30, :45), maximum 5 en réserve.
 - Un paquet attribue 3 cartes différentes, avec un nombre illimité d'exemplaires entre les paquets.
 - 25 % de chance par paquet d'obtenir une holographique, uniquement en troisième position.
 - Le premier personnage apparaît directement; les deux suivants sont révélés au clic ou par balayage vers la gauche. Les cartes découvertes peuvent être revues par balayage dans un écran plein, puis « Terminer » permet de revenir à l’accueil. Les cartes sont enregistrées dès l’ouverture.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { regenerateBoosters, drawBooster } from '../../server/utils/game'
-const hour = 3600000
+import { userState } from '../../server/utils/dto'
+const interval = 15 * 60 * 1000
 const cards = Array.from({ length: 8 }, (_, i) => ({
   id: String(i),
   name: '',
@@ -8,22 +9,32 @@ const cards = Array.from({ length: 8 }, (_, i) => ({
   imageUrl: '',
 }))
 describe('global booster clock', () => {
-  it('regenerates at exact hour, caps at five, does not rewind', () => {
-    expect(regenerateBoosters(2, 10, 10 * hour + 500)).toEqual({
+  it('announces the next quarter hour before and at a recharge boundary', () => {
+    const user = {
+      id: 'player',
+      createdAt: new Date(0),
       boostersCount: 2,
-      lastClaimedHour: 10,
+      lastClaimedInterval: 10,
+    }
+    expect(userState(user, 9899999).nextBoosterAt).toBe(9900000)
+    expect(userState(user, 9900000).nextBoosterAt).toBe(10800000)
+  })
+  it('regenerates at exact quarter hour, caps at five, does not rewind', () => {
+    expect(regenerateBoosters(2, 10, 10 * interval + interval - 1)).toEqual({
+      boostersCount: 2,
+      lastClaimedInterval: 10,
     })
-    expect(regenerateBoosters(2, 10, 11 * hour)).toEqual({
+    expect(regenerateBoosters(2, 10, 11 * interval)).toEqual({
       boostersCount: 3,
-      lastClaimedHour: 11,
+      lastClaimedInterval: 11,
     })
-    expect(regenerateBoosters(2, 10, 20 * hour)).toEqual({
+    expect(regenerateBoosters(2, 10, 20 * interval)).toEqual({
       boostersCount: 5,
-      lastClaimedHour: 20,
+      lastClaimedInterval: 20,
     })
-    expect(regenerateBoosters(2, 10, 9 * hour)).toEqual({
+    expect(regenerateBoosters(2, 10, 9 * interval)).toEqual({
       boostersCount: 2,
-      lastClaimedHour: 10,
+      lastClaimedInterval: 10,
     })
   })
 })

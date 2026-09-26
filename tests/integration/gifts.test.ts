@@ -1,5 +1,6 @@
 // @vitest-environment node
 import 'dotenv/config'
+import { BOOSTER_INTERVAL } from '../../server/utils/game'
 import { randomUUID } from 'node:crypto'
 import { beforeAll, afterAll, expect, it } from 'vitest'
 import { prisma } from '../../server/utils/prisma'
@@ -11,7 +12,10 @@ beforeAll(async () => {
   const card = await prisma.card.findFirstOrThrow({ orderBy: { id: 'asc' } })
   for (const id of ids)
     await prisma.user.create({
-      data: { id, lastClaimedHour: Math.floor(Date.now() / 3600000) },
+      data: {
+        id,
+        lastClaimedInterval: Math.floor(Date.now() / BOOSTER_INTERVAL),
+      },
     })
   collectionId = (
     await prisma.collection.create({
