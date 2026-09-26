@@ -69,7 +69,7 @@ function endSwipe(event: PointerEvent) {
 <template>
   <div class="reveal-content">
     <p class="eyebrow">VOTRE BOOSTER</p>
-    <h2 class="serif-title">Vos cartes se dévoilent.</h2>
+    <h2 class="serif-title">Les invités font leur apparition.</h2>
     <div
       class="reveal-card-space"
       tabindex="0"
