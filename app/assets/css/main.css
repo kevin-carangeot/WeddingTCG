@@ -211,6 +211,23 @@ a {
   object-fit: contain;
   margin: auto 0;
   mix-blend-mode: multiply;
+  transform: translateY(-15px);
+}
+.pack-couple {
+  position: absolute;
+  bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.pack-names {
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+.pack-date {
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 .pack-count {
   font-size: 7px;

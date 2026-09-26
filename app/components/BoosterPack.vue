@@ -10,6 +10,10 @@
           alt="Monogramme A et K"
           class="pack-monogram"
         />
+        <div class="pack-couple">
+          <span class="pack-names">Aurore &amp; Kévin</span>
+          <span class="pack-date">10.10.2026</span>
+        </div>
         <span class="pack-count">3 CARTES</span>
       </div>
       <div class="pack-seal bottom" />
