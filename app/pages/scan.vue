@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
   <section class="scan-page">
     <div class="page-intro">
       <p class="eyebrow">UN CADEAU ENTRE INVITÉS</p>
-      <h1 class="hero-title">Scannez une rencontre.</h1>
+      <h1 class="hero-title">Scannez une carte</h1>
       <p class="intro-copy">
         Un invité vous offre une carte ?<br />Placez son QR code dans le cadre.
       </p>
