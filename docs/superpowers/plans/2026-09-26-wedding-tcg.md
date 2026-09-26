@@ -74,7 +74,7 @@
 **Interfaces:** `useUser()` expose `user`, `ready`, `refresh()` et `api<T>(path: string, options?): Promise<T>` avec header UUID, sans retry automatique des mutations; `useCollection()` expose `collection` et `refresh()`; `useCountdown()` expose `formatted` à partir du UserState et de l'heure serveur. `BoosterReveal` reçoit `cards: OwnedCard[]`, résout les définitions depuis useCollection et émet `close` après Terminer.
 
 - [x] Créer le plugin client d'identité avant les requêtes. Afficher une erreur explicite si le stockage local est inaccessible.
-- [x] Implémenter composables et synchronisation à l'heure pile, au retour visible et après mutations. Nettoyer timers et écouteurs. Tester le format HH:MM:SS, 00:00:00 à 5 et le décalage d'horloge client.
+- [x] Implémenter composables et synchronisation à l'heure pile, au retour visible et après mutations. Nettoyer timers et écouteurs. Tester le format MM:SS, 00:00 à 5 et le décalage d'horloge client.
 - [x] Construire le thème sombre, navigation tactile et paquet CSS; déplacer le monogramme dans public/images.
 - [x] Tester le composant de révélation : premier personnage visible immédiatement, une seule avance par clic ensuite, pas d'avance après écoulement du temps, ordre API conservé, Terminer après carte 3.
 - [x] Implémenter la révélation et les vues accueil/collection avec états de chargement et erreurs; verrouiller le bouton d'ouverture pendant la requête. Les cartes obtenues restent disponibles même si la révélation est fermée tôt.

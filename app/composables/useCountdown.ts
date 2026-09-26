@@ -39,7 +39,7 @@ export function useCountdown() {
           user.value.nextBoosterAt,
           now.value,
         )
-      : '00:00:00',
+      : '00:00',
   )
   return { formatted }
 }
