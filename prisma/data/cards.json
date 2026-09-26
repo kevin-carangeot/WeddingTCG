@@ -51,7 +51,7 @@
     "id": "guest-quentin-b",
     "name": "Quentin B",
     "description": "Cousin du marié",
-    "imageUrl": "/images/guest-placeholder.svg"
+    "imageUrl": "/images/quentin-b.png"
   },
   {
     "id": "guest-julien-p",
@@ -141,7 +141,7 @@
     "id": "guest-didier",
     "name": "Didier",
     "description": "Oncle du marié",
-    "imageUrl": "/images/guest-placeholder.svg"
+    "imageUrl": "/images/didier.jpg"
   },
   {
     "id": "guest-xavier",
@@ -388,5 +388,11 @@
     "name": "Aurore & Kévin",
     "description": "Les mariés",
     "imageUrl": "/images/aurore-kevin.jpeg"
+  },
+  {
+    "id": "guest-leonardo",
+    "name": "Léonardo",
+    "description": "Enfant préféré des mariés",
+    "imageUrl": "/images/leonardo.jpg"
   }
 ]

@@ -372,6 +372,17 @@ a {
 .card-image img[src='/images/laura.jpg'] {
   object-position: center 25%;
 }
+.card-image img[src='/images/quentin-b.png'] {
+  object-position: center top;
+}
+.card-image img[src='/images/didier.jpg'] {
+  object-position: center 35%;
+}
+.card-image img[src='/images/nala.jpg'] {
+  object-position: center top;
+  transform: scale(1.1);
+  transform-origin: center top;
+}
 .card-image img[src='/images/nolwenn.jpeg'] {
   transform: scale(1.1);
   transform-origin: center 40%;
