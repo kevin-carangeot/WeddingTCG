@@ -74,11 +74,10 @@ async function swipe(
     button: 0,
   })
 }
-it('swipes only among revealed cards and next discovers the next unseen card', async () => {
+it('swipes forward to reveal the next card and backward to revisit cards', async () => {
   const wrapper = reveal()
   await swipe(wrapper, 180, 60)
-  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
-  await wrapper.get('button').trigger('click')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
   await swipe(wrapper, 60, 180)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
   await wrapper.get('button').trigger('click')
@@ -109,6 +108,62 @@ it('ignores taps and vertical swipes and allows accessible arrow key navigation'
   await wrapper
     .get('.reveal-card-space')
     .trigger('keydown', { key: 'ArrowRight' })
-  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  await swipe(wrapper, 180, 60)
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  expect(wrapper.emitted('close')).toBeUndefined()
+  wrapper.unmount()
+})
+it('follows a horizontal pointer movement and snaps back on cancellation or a short gesture', async () => {
+  const wrapper = reveal()
+  const area = wrapper.get('.reveal-card-space')
+  await area.trigger('pointerdown', {
+    clientX: 180,
+    clientY: 100,
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
+  })
+  await area.trigger('pointermove', {
+    clientX: 125,
+    clientY: 102,
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
+  })
+  expect(wrapper.get('.reveal-card-track').attributes('style')).toContain(
+    'translateX(-55px)',
+  )
+  expect(wrapper.get('.reveal-card-track').classes()).toContain('is-dragging')
+  await area.trigger('pointercancel', { pointerId: 1 })
+  expect(wrapper.get('.reveal-card-track').attributes('style')).toContain(
+    'translateX(0px)',
+  )
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
+  await area.trigger('pointerdown', {
+    clientX: 180,
+    clientY: 100,
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
+  })
+  await area.trigger('pointermove', {
+    clientX: 160,
+    clientY: 100,
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
+  })
+  await area.trigger('pointerup', {
+    clientX: 160,
+    clientY: 100,
+    pointerId: 1,
+    isPrimary: true,
+    button: 0,
+  })
+  expect(wrapper.get('.reveal-card-track').attributes('style')).toContain(
+    'translateX(0px)',
+  )
+  expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
   wrapper.unmount()
 })

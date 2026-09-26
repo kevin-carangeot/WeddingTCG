@@ -17,7 +17,7 @@
 - Stock initial de 5 boosters, régénération à chaque heure réelle, plafond de 5.
 - Trois cartes différentes par booster; exemplaires illimités entre boosters.
 - Au maximum une holographique, troisième position, probabilité de 25 % par booster.
-- Le premier personnage apparaît directement; les deux suivants exigent chacun un clic. Aucun défilement automatique.
+- Le premier personnage apparaît directement; les deux suivants exigent chacun un clic ou un balayage. Aucun défilement automatique.
 - Boutons, modales et notifications via Nuxt UI.
 - Initialiser et générer Prisma avant de développer le front.
 

@@ -697,3 +697,14 @@ a {
   border: 1px solid #ca8798;
   opacity: 0.3;
 }
+.reveal-fullscreen {
+  overflow-x: hidden;
+}
+.reveal-card-track {
+  transition: transform 220ms ease-out;
+  will-change: transform;
+}
+.reveal-card-track.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
