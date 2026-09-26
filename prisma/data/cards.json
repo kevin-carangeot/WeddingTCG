@@ -1,0 +1,50 @@
+[
+  {
+    "id": "demo-1",
+    "name": "Alexandre",
+    "description": "Invité de démonstration — à remplacer par votre invité.",
+    "imageUrl": "/images/guest-1.svg"
+  },
+  {
+    "id": "demo-2",
+    "name": "Camille",
+    "description": "Invité de démonstration — à remplacer par votre invité.",
+    "imageUrl": "/images/guest-2.svg"
+  },
+  {
+    "id": "demo-3",
+    "name": "Louise",
+    "description": "Invité de démonstration — à remplacer par votre invité.",
+    "imageUrl": "/images/guest-3.svg"
+  },
+  {
+    "id": "demo-4",
+    "name": "Gabriel",
+    "description": "Invité de démonstration — à remplacer par votre invité.",
+    "imageUrl": "/images/guest-4.svg"
+  },
+  {
+    "id": "demo-5",
+    "name": "Emma",
+    "description": "Invité de démonstration — à remplacer par votre invité.",
+    "imageUrl": "/images/guest-5.svg"
+  },
+  {
+    "id": "demo-6",
+    "name": "Raphaël",
+    "description": "Invité de démonstration — à remplacer par votre invité.",
+    "imageUrl": "/images/guest-6.svg"
+  },
+  {
+    "id": "demo-7",
+    "name": "Chloé",
+    "description": "Invité de démonstration — à remplacer par votre invité.",
+    "imageUrl": "/images/guest-7.svg"
+  },
+  {
+    "id": "demo-8",
+    "name": "Louis",
+    "description": "Invité de démonstration — à remplacer par votre invité.",
+    "imageUrl": "/images/guest-8.svg"
+  }
+]

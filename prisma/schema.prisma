@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output = "../app/generated/prisma"
+}
+datasource db {
+  provider = "postgresql"
+}
+enum GiftStatus {
+  PENDING
+  CLAIMED
+}
+model User {
+  id String @id @db.Uuid
+  createdAt DateTime @default(now())
+  lastClaimedHour Int
+  boostersCount Int @default(5)
+  collection Collection[]
+  gifts Gift[]
+}
+model Card {
+  id String @id
+  name String
+  description String @db.Text
+  imageUrl String
+  collection Collection[]
+}
+model Collection {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  cardId String
+  isHolographic Boolean @default(false)
+  acquiredAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id])
+  card Card @relation(fields: [cardId], references: [id])
+  gifts Gift[]
+  @@index([userId, cardId])
+}
+model Gift {
+  id String @id @default(uuid()) @db.Uuid
+  collectionId String @db.Uuid
+  giverId String @db.Uuid
+  status GiftStatus @default(PENDING)
+  createdAt DateTime @default(now())
+  collection Collection @relation(fields: [collectionId], references: [id])
+  giver User @relation(fields: [giverId], references: [id])
+  @@index([giverId, status])
+}
