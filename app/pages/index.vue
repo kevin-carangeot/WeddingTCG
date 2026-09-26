@@ -78,6 +78,18 @@ async function open() {
       @open="open"
     />
     <div class="home-controls">
+      <UButton
+        variant="link"
+        color="primary"
+        size="lg"
+        block
+        class="open-label"
+        :disabled="unavailable"
+        :aria-busy="opening"
+        @click="open"
+        >{{ opening ? 'Ouverture…' : 'Ouvrir' }}</UButton
+      >
+
       <UAlert v-if="error" color="error" :description="error" /><UButton
         v-if="error"
         block
@@ -97,15 +109,6 @@ async function open() {
         }}</span
         ><time>{{ formatted }}</time>
       </div>
-      <UButton
-        size="xl"
-        block
-        icon="i-lucide-sparkles"
-        :loading="loading || opening"
-        :disabled="unavailable"
-        @click="open"
-        >Ouvrir un Booster (3 Cartes)</UButton
-      >
     </div>
     <UModal
       v-model:open="revealOpen"
