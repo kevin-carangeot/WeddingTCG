@@ -1,0 +1,26 @@
+<script setup lang="ts">
+import type { BoosterResponse, OwnedCard } from '../../shared/types/game'
+import { errorMessage } from '../utils/errors'
+const { user, api, setUser } = useUser()
+const { collection, refresh } = useCollection()
+const { formatted } = useCountdown()
+const loading = ref(true)
+const opening = ref(false)
+const error = ref<string | null>(null)
+const revealOpen = ref(false)
+const revealed = ref<OwnedCard[]>([])
+const toast = useToast()
+async function load() { loading.value = true; error.value = null; try { await refresh() } catch (e) { error.value = errorMessage(e) } finally { loading.value = false } }
+onMounted(load)
+async function open() {
+  if (opening.value) return
+  opening.value = true
+  try {
+    const response = await api<BoosterResponse>('/api/boosters/open', { method: 'POST' })
+    setUser(response.user); revealed.value = response.cards; revealOpen.value = true
+    if (collection.value) collection.value.items.unshift(...response.cards)
+  } catch (e) { toast.add({ title: 'Ouverture interrompue', description: errorMessage(e), color: 'error' }); void load() }
+  finally { opening.value = false }
+}
+</script>
+<template><section class="home-page"><div class="page-intro"><p class="eyebrow">UN JOUR UNIQUE. DES VISAGES INOUBLIABLES.</p><h1 class="hero-title">Collectionnez<br>les belles rencontres.</h1><p class="intro-copy">Les invités deviennent des cartes.<br>Ouvrez, rencontrez, partagez.</p></div><BoosterPack /><div class="home-controls"><UAlert v-if="error" color="error" :description="error" /><UButton v-if="error" block variant="outline" @click="load">Réessayer</UButton><div class="stock-line"><span>Boosters disponibles</span><strong>{{ user?.boostersCount ?? '—' }} <span>/ 5</span></strong></div><UButton size="xl" block icon="i-lucide-sparkles" :loading="loading || opening" :disabled="!user || user.boostersCount === 0 || !!error" @click="open">Ouvrir un Booster (3 Cartes)</UButton><div class="countdown-line"><span>{{ user?.boostersCount === 5 ? 'Votre réserve est pleine' : 'Prochain booster dans' }}</span><time>{{ formatted }}</time></div><p class="quiet-note">Une carte rare se cache peut-être à l’intérieur.</p></div><UModal v-model:open="revealOpen" title="Ouverture de votre booster" description="Révélez vos trois cartes une par une." :ui="{ content: 'max-w-sm', header: 'sr-only' }"><template #body><BoosterReveal :cards="revealed" :definitions="collection?.cards ?? []" @close="revealOpen = false" /></template></UModal></section></template>

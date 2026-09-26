@@ -1,0 +1,40 @@
+// @vitest-environment node
+import 'dotenv/config'
+import { randomUUID } from 'node:crypto'
+import { beforeAll, afterAll, expect, it } from 'vitest'
+import { prisma } from '../../server/utils/prisma'
+import { createGift, claimGift } from '../../server/utils/gifts'
+const ids = [randomUUID(), randomUUID(), randomUUID()]
+let collectionId: string
+let giftId: string
+beforeAll(async () => {
+  for (const id of ids) await prisma.user.create({ data: { id, lastClaimedHour: Math.floor(Date.now() / 3600000) } })
+  collectionId = (await prisma.collection.create({ data: { userId: ids[0]!, cardId: 'demo-1' } })).id
+})
+afterAll(async () => {
+  await prisma.gift.deleteMany({ where: { giverId: { in: ids } } })
+  await prisma.collection.deleteMany({ where: { userId: { in: ids } } })
+  await prisma.user.deleteMany({ where: { id: { in: ids } } })
+  await prisma.$disconnect()
+})
+it('rejects foreign ownership and nonexistent gifts', async () => {
+  await expect(createGift(ids[1]!, collectionId)).rejects.toThrow()
+  await expect(claimGift(ids[1]!, randomUUID())).rejects.toThrow()
+})
+it('reuses concurrent pending gifts and rejects self claim', async () => {
+  const results = await Promise.all([createGift(ids[0]!, collectionId), createGift(ids[0]!, collectionId)])
+  expect(results[0].id).toBe(results[1].id)
+  giftId = results[0].id
+  await expect(claimGift(ids[0]!, giftId)).rejects.toThrow()
+})
+it('transfers to exactly one concurrent recipient; old link cannot reclaim', async () => {
+  const results = await Promise.allSettled([claimGift(ids[1]!, giftId), claimGift(ids[2]!, giftId)])
+  expect(results.filter(r => r.status === 'fulfilled')).toHaveLength(1)
+  const owner = (await prisma.collection.findUniqueOrThrow({ where: { id: collectionId } })).userId
+  expect((await claimGift(owner, giftId)).alreadyClaimed).toBe(true)
+  const nextOwner = owner === ids[1] ? ids[2]! : ids[1]!
+  const next = await createGift(owner, collectionId)
+  await claimGift(nextOwner, next.id)
+  await expect(claimGift(owner, giftId)).rejects.toThrow()
+  expect((await prisma.collection.findUniqueOrThrow({ where: { id: collectionId } })).userId).toBe(nextOwner)
+})
