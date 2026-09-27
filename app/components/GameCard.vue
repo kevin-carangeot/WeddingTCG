@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onUnmounted } from 'vue'
+import { computed, onUnmounted } from 'vue'
 import type { CardDefinition } from '../../shared/types/game'
 import cardImages from '../assets/card-images.json'
 const optimizedImages: Record<string, string> = cardImages
@@ -10,6 +10,10 @@ const props = defineProps<{
   quantity?: number
   touchTilt?: boolean
 }>()
+const status = computed(() => props.card.description.split('\n')[0])
+const detail = computed(() =>
+  props.card.description.split('\n').slice(1).join('\n'),
+)
 let holdTimer: ReturnType<typeof setTimeout> | null = null
 let gesture: {
   id: number
@@ -207,9 +211,10 @@ function clearReflection(card: HTMLElement) {
         >
           ✧</span
         ></span
-      ><span class="card-description">{{
-        locked ? 'À découvrir' : card.description
-      }}</span>
+      ><span class="card-description">
+        <span class="card-status">{{ locked ? 'À découvrir' : status }}</span>
+        <span v-if="!locked && detail" class="card-detail">{{ detail }}</span>
+      </span>
     </div>
   </article>
 </template>
