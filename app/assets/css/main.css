@@ -432,6 +432,12 @@ a {
 .card-image img[src='/images/christelle-r.jpg'] {
   object-position: center 25%;
 }
+.card-image img[src='/images/valerie.jpg'] {
+  object-position: center 40%;
+}
+.card-image img[src='/images/virgil.jpg'] {
+  object-position: center 25%;
+}
 .card-image img[src='/images/anthony.jpg'] {
   object-position: left bottom;
   transform: scale(1.2);

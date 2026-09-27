@@ -135,7 +135,7 @@
     "id": "guest-valerie",
     "name": "Valérie",
     "description": "Tante du marié\nAppelle la mariée \"Machin\"",
-    "imageUrl": "/images/guest-placeholder.svg"
+    "imageUrl": "/images/valerie.jpg"
   },
   {
     "id": "guest-didier",
@@ -213,7 +213,7 @@
     "id": "guest-virgil",
     "name": "Virgil",
     "description": "Ami des mariés\nIl ne le sait pas, mais son vrai prénom c'est Girvil",
-    "imageUrl": "/images/guest-placeholder.svg"
+    "imageUrl": "/images/virgil.jpg"
   },
   {
     "id": "guest-nolwenn",
