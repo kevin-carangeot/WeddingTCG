@@ -1,3 +1,4 @@
+import { COLLECTION_REWARD_ID } from '../../shared/collectionReward'
 import { randomInt } from 'node:crypto'
 import { createError } from 'h3'
 import { withUser } from './transactions'
@@ -10,7 +11,10 @@ export async function openBooster(id: string) {
         statusCode: 409,
         statusMessage: 'Aucun paquet disponible pour le moment.',
       })
-    const definitions = await tx.card.findMany({ orderBy: { id: 'asc' } })
+    const definitions = await tx.card.findMany({
+      where: { id: { not: COLLECTION_REWARD_ID } },
+      orderBy: { id: 'asc' },
+    })
     if (definitions.length < 3)
       throw createError({
         statusCode: 503,

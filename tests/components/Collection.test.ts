@@ -11,6 +11,7 @@ const cards = ['Zoé', 'Émile', 'Alice', 'Béatrice'].map((name) => ({
 }))
 const collection = ref({
   cards,
+  user: { id: 'test-user', boostersCount: 0, serverNow: 0, nextBoosterAt: 0 },
   items: [
     { cardId: 'Zoé', isHolographic: false },
     { cardId: 'Zoé', isHolographic: true },
@@ -21,6 +22,7 @@ const collection = ref({
 const receivedCardId = ref<string | null>(null)
 beforeEach(() => {
   receivedCardId.value = null
+  localStorage.clear()
   vi.stubGlobal('ref', ref)
   vi.stubGlobal('computed', computed)
   vi.stubGlobal('nextTick', nextTick)
@@ -51,7 +53,8 @@ function mountCollection() {
         },
         GameCard: {
           props: ['card'],
-          template: '<span data-test="card">{{ card.name }}</span>',
+          template:
+            '<span data-test="card">{{ card.name }}<span>{{ card.description }}</span></span>',
         },
         UModal: {
           props: ['open', 'title'],
@@ -144,4 +147,100 @@ it('opens the portrait before allowing the QR flip and resets it when reopened',
     wrapper.get('[role="dialog"]').find('card-gift-back-stub').exists(),
   ).toBe(false)
   wrapper.unmount()
+})
+
+const couple = {
+  id: 'guest-aurore-kevin',
+  name: 'Aurore & Kévin',
+  description: 'Les mariés\nLes stars du jour',
+  imageUrl: '/images/aurore-kevin.jpeg',
+}
+
+it('reveals the couple reward only when every distinct card is owned, and celebrates once', async () => {
+  const original = collection.value
+  collection.value = {
+    user: original.user,
+    cards: [...cards, couple],
+    items: [...cards, couple].map((card) => ({
+      cardId: card.id,
+      isHolographic: false,
+    })),
+  }
+  try {
+    const wrapper = mountCollection()
+    await flushPromises()
+    const dialog = wrapper.get('[role="dialog"]')
+    expect(names(wrapper)[0]).toContain("Mariage d'Aurore & Kévin")
+    expect(dialog.text()).not.toContain('Collection complète')
+    expect(dialog.find('[aria-label="Offrir la carte"]').exists()).toBe(false)
+    expect(dialog.find('card-gift-back-stub').exists()).toBe(false)
+    expect(dialog.text()).toContain("Mariage d'Aurore & Kévin")
+    expect(dialog.text()).toContain('10.10.2026')
+    expect(dialog.text()).toContain(
+      'Tu as réuni tout le monde. Merci de faire partie de notre histoire ❤️',
+    )
+    await dialog.get('[aria-label="Fermer"]').trigger('click')
+    for (const sort of ['alphabetical', 'rarity', 'owned', 'quantity']) {
+      await wrapper.get('select').setValue(sort)
+      expect(names(wrapper)[0]).toContain("Mariage d'Aurore & Kévin")
+    }
+    await wrapper.get('#card-front-guest-aurore-kevin').trigger('click')
+    expect(wrapper.get('[role="dialog"]').text()).toContain(
+      'Merci de faire partie de notre histoire',
+    )
+    wrapper.unmount()
+    const revisited = mountCollection()
+    await flushPromises()
+    expect(revisited.find('[role="dialog"]').exists()).toBe(false)
+    expect(
+      revisited.get('#collection-card-guest-aurore-kevin').text(),
+    ).toContain('Merci de faire partie de notre histoire')
+    revisited.unmount()
+  } finally {
+    collection.value = original
+  }
+})
+
+it('does not unlock the reward when duplicates conceal a missing card', async () => {
+  const original = collection.value
+  collection.value = {
+    user: original.user,
+    cards: [...cards, couple],
+    items: [cards[0]!, cards[0]!, cards[1]!, cards[2]!, cards[2]!].map(
+      (card) => ({
+        cardId: card.id,
+        isHolographic: false,
+      }),
+    ),
+  }
+  try {
+    const wrapper = mountCollection()
+    await flushPromises()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    expect(wrapper.find('#collection-card-guest-aurore-kevin').exists()).toBe(
+      false,
+    )
+    expect(wrapper.text()).not.toContain(
+      'Merci de faire partie de notre histoire',
+    )
+    wrapper.unmount()
+  } finally {
+    collection.value = original
+  }
+})
+
+it('keeps the secret card and its slot hidden before discovery', async () => {
+  const original = collection.value
+  collection.value = { ...original, cards: [...cards, couple] }
+  try {
+    const wrapper = mountCollection()
+    await flushPromises()
+    expect(wrapper.find('#collection-card-guest-aurore-kevin').exists()).toBe(
+      false,
+    )
+    expect(wrapper.get('.collection-summary').text()).toContain('/ 4 invités')
+    wrapper.unmount()
+  } finally {
+    collection.value = original
+  }
 })

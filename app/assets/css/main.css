@@ -1249,3 +1249,80 @@ a {
   padding: 5px 9px;
   gap: 3px;
 }
+
+.is-collection-reward .game-card {
+  border-color: #ae9360;
+  box-shadow:
+    0 8px 24px #0005,
+    0 0 14px #bba16b18;
+  background: linear-gradient(145deg, #292620, #19191c 65%, #302b22);
+}
+
+.is-collection-reward .holographic::after {
+  background: linear-gradient(
+    135deg,
+    #796748,
+    #c9b78b 25%,
+    #eee0bd 45%,
+    #978568 65%,
+    #d4c5a0 85%,
+    #796748
+  );
+  background-size: 180% 180%;
+  background-position: var(--holo-shift-x) var(--holo-shift-y);
+}
+
+.is-collection-reward .card-name,
+.is-collection-reward .card-holo-star {
+  color: #e6d6b3;
+}
+
+.is-collection-reward .card-description {
+  color: #baa98c;
+}
+
+.is-collection-reward .card-detail {
+  color: #dfd8cb;
+}
+
+.collection-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.collection-confetti span {
+  position: absolute;
+  left: var(--x);
+  top: -16px;
+  width: 7px;
+  height: 12px;
+  background: #d4af37;
+  opacity: 0;
+  animation: collection-confetti-fall 2.8s var(--delay) ease-out forwards;
+}
+
+.collection-confetti span:nth-child(3n) {
+  background: #d68da5;
+}
+.collection-confetti span:nth-child(3n + 1) {
+  background: #fff3cd;
+}
+
+@keyframes collection-confetti-fall {
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(75vh) rotate(var(--angle));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-confetti {
+    display: none;
+  }
+}
