@@ -213,6 +213,7 @@ onUnmounted(() => {
                 >
                   <GameCard
                     touch-tilt
+                    :touch-tilt-delay="0"
                     :card="selectedCard"
                     :quantity="copies(selectedCard.id).length"
                     :holographic-quantity="

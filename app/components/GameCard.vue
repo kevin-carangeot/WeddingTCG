@@ -10,6 +10,7 @@ const props = defineProps<{
   quantity?: number
   holographicQuantity?: number
   touchTilt?: boolean
+  touchTiltDelay?: number
 }>()
 const status = computed(() => props.card.description.split('\n')[0])
 const classicQuantity = computed(
@@ -54,13 +55,16 @@ function beginTouch(event: PointerEvent) {
     active: false,
   }
   card.setPointerCapture?.(event.pointerId)
-  holdTimer = setTimeout(() => {
+  const activateTilt = () => {
     holdTimer = null
     if (!gesture) return
     gesture.active = true
     suppressClick = true
     updateReflection(gesture.card, gesture.bounds, gesture.x, gesture.y)
-  }, 100)
+  }
+  const delay = props.touchTiltDelay ?? 100
+  if (delay === 0) activateTilt()
+  else holdTimer = setTimeout(activateTilt, delay)
 }
 
 function endTouch(event: PointerEvent) {

@@ -137,3 +137,17 @@ it('keeps locked portraits hidden and supports images without an optimized versi
   expect(wrapper.get('img').attributes('srcset')).toBeUndefined()
   wrapper.unmount()
 })
+
+it('activates popup touch tilt immediately without waiting for a hold timer', async () => {
+  const { wrapper } = touchCard()
+  await wrapper.setProps({ touchTiltDelay: 0 })
+  await wrapper.trigger('pointerdown', finger)
+  expect(wrapper.classes()).toContain('is-holo-active')
+  await wrapper.trigger('pointermove', { ...finger, clientX: 200, clientY: 0 })
+  expect(
+    (wrapper.element as HTMLElement).style.getPropertyValue('--holo-rotate-y'),
+  ).toBe('15deg')
+  await wrapper.trigger('pointerup', finger)
+  expect(wrapper.classes()).not.toContain('is-holo-active')
+  wrapper.unmount()
+})

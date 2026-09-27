@@ -1249,7 +1249,3 @@ a {
   padding: 5px 9px;
   gap: 3px;
 }
-
-.collection-card-preview .collection-card-turn {
-  transition: none;
-}
