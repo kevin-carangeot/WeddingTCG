@@ -48,7 +48,7 @@ it('tilts a held collection card, resets on release, and suppresses the resultin
   expect(wrapper.classes()).toContain('is-holo-active')
   expect(
     (wrapper.element as HTMLElement).style.getPropertyValue('--holo-rotate-y'),
-  ).toBe('5deg')
+  ).toBe('15deg')
   await wrapper.trigger('pointerup', finger)
   expect(wrapper.classes()).not.toContain('is-holo-active')
   expect(
