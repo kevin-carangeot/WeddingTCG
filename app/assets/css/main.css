@@ -337,6 +337,7 @@ a {
 }
 .collection-summary {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   color: #a99ba4;
   font-size: 12px;

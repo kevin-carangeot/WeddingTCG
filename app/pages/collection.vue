@@ -116,12 +116,6 @@ onUnmounted(() => {
       <h1 class="hero-title">Votre collection.</h1>
       <p class="intro-copy">Chaque carte, une personne à rencontrer.</p>
     </div>
-    <div class="collection-summary">
-      <span
-        ><strong>{{ unique }}</strong> /
-        {{ collection?.cards.length ?? '—' }} invités</span
-      ><span>{{ collection?.items.length ?? 0 }} cartes</span>
-    </div>
     <div class="mb-6 flex items-center justify-end gap-3">
       <label for="collection-sort" class="text-sm">Trier par</label>
       <USelect
@@ -130,6 +124,12 @@ onUnmounted(() => {
         :items="sortOptions"
         class="w-40"
       />
+    </div>
+    <div class="collection-summary">
+      <span
+        ><strong>{{ unique }}</strong> /
+        {{ collection?.cards.length ?? '—' }} invités</span
+      ><span>{{ collection?.items.length ?? 0 }} cartes</span>
     </div>
     <UAlert v-if="error" color="error" :description="error" /><UButton
       v-if="error"
