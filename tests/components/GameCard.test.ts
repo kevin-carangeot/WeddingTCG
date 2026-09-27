@@ -41,7 +41,9 @@ const finger = {
 it('tilts a held collection card, resets on release, and suppresses the resulting click', async () => {
   const { wrapper, click } = touchCard()
   await wrapper.trigger('pointerdown', finger)
-  await vi.advanceTimersByTimeAsync(300)
+  await vi.advanceTimersByTimeAsync(49)
+  expect(wrapper.classes()).not.toContain('is-holo-active')
+  await vi.advanceTimersByTimeAsync(1)
   await wrapper.trigger('pointermove', { ...finger, clientX: 200, clientY: 0 })
   expect(wrapper.classes()).toContain('is-holo-active')
   expect(
@@ -92,7 +94,7 @@ it('allows immediate scrolling and cancels the hold when a swipe starts', async 
 it('prevents page scrolling only during an active hold and resets on cancellation', async () => {
   const { wrapper } = touchCard()
   await wrapper.trigger('pointerdown', finger)
-  await vi.advanceTimersByTimeAsync(300)
+  await vi.advanceTimersByTimeAsync(50)
   const tiltMove = new Event('touchmove', { bubbles: true, cancelable: true })
   wrapper.element.dispatchEvent(tiltMove)
   expect(tiltMove.defaultPrevented).toBe(true)

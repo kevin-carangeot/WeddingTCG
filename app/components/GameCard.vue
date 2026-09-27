@@ -52,7 +52,7 @@ function beginTouch(event: PointerEvent) {
     gesture.active = true
     suppressClick = true
     updateReflection(gesture.card, gesture.bounds, gesture.x, gesture.y)
-  }, 300)
+  }, 50)
 }
 
 function endTouch(event: PointerEvent) {
