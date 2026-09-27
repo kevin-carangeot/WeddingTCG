@@ -8,9 +8,13 @@ const props = defineProps<{
   holographic?: boolean
   locked?: boolean
   quantity?: number
+  holographicQuantity?: number
   touchTilt?: boolean
 }>()
 const status = computed(() => props.card.description.split('\n')[0])
+const classicQuantity = computed(
+  () => (props.quantity ?? 0) - (props.holographicQuantity ?? 0),
+)
 const detail = computed(() =>
   props.card.description.split('\n').slice(1).join('\n'),
 )
@@ -174,6 +178,19 @@ function clearReflection(card: HTMLElement) {
       touchTilt && holographic && !locked && $event.preventDefault()
     "
   >
+    <span v-if="quantity && quantity > 1" class="quantity">
+      <span
+        v-if="holographicQuantity"
+        :aria-label="`${holographicQuantity} holographiques`"
+        ><span class="quantity-holo-star" aria-hidden="true">✧</span>
+        {{ holographicQuantity }}</span
+      >
+      <span
+        v-if="classicQuantity"
+        :aria-label="`${classicQuantity} classiques`"
+        >{{ classicQuantity }}</span
+      >
+    </span>
     <div class="card-image">
       <img
         :src="locked ? '/images/guest-placeholder.svg' : card.imageUrl"
@@ -197,9 +214,6 @@ function clearReflection(card: HTMLElement) {
         class="locked-icon"
         aria-hidden="true"
       />
-      <span v-if="quantity && quantity > 1" class="quantity"
-        >×{{ quantity }}</span
-      >
     </div>
     <div class="card-caption">
       <span class="card-name"

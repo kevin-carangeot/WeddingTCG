@@ -171,6 +171,9 @@ onUnmounted(() => {
                 :card="card"
                 :locked="!copies(card.id).length"
                 :quantity="copies(card.id).length"
+                :holographic-quantity="
+                  copies(card.id).filter((c) => c.isHolographic).length
+                "
                 :holographic="copies(card.id).some((c) => c.isHolographic)"
               />
             </UButton>
