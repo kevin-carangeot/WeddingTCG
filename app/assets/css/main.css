@@ -429,6 +429,14 @@ a {
 .card-image img[src='/images/julie.jpg'] {
   object-position: center 20%;
 }
+.card-image img[src='/images/christelle-r.jpg'] {
+  object-position: center 25%;
+}
+.card-image img[src='/images/anthony.jpg'] {
+  object-position: left bottom;
+  transform: scale(1.2);
+  transform-origin: left bottom;
+}
 .card-image img[src='/images/julien-g.png'] {
   transform: scale(1.95);
   transform-origin: center 30%;
@@ -442,6 +450,9 @@ a {
 }
 .card-image img[src='/images/quentin-b.png'] {
   object-position: center top;
+}
+.card-image img[src='/images/quentin-c.jpg'] {
+  object-position: left center;
 }
 .card-image img[src='/images/didier.jpg'] {
   object-position: center 35%;

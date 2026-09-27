@@ -99,7 +99,7 @@
     "id": "guest-christelle-r",
     "name": "Christelle R",
     "description": "Tante du marié\nAdore les animaux",
-    "imageUrl": "/images/guest-placeholder.svg"
+    "imageUrl": "/images/christelle-r.jpg"
   },
   {
     "id": "guest-j-p",
@@ -225,7 +225,7 @@
     "id": "guest-quentin-c",
     "name": "Quentin C",
     "description": "Ami des mariés\nAdore les potins",
-    "imageUrl": "/images/guest-placeholder.svg"
+    "imageUrl": "/images/quentin-c.jpg"
   },
   {
     "id": "guest-nahtan",
@@ -297,7 +297,7 @@
     "id": "guest-anthony",
     "name": "Anthony",
     "description": "Ami des mariés - Les Brank's\nL'expert de la pétanque, du palet et des fléchettes",
-    "imageUrl": "/images/guest-placeholder.svg"
+    "imageUrl": "/images/anthony.jpg"
   },
   {
     "id": "guest-melaine",
