@@ -30,7 +30,7 @@ model Collection {
   cardId String
   isHolographic Boolean @default(false)
   acquiredAt DateTime @default(now())
-  user User @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   card Card @relation(fields: [cardId], references: [id])
   gifts Gift[]
   @@index([userId, cardId])
@@ -41,7 +41,7 @@ model Gift {
   giverId String @db.Uuid
   status GiftStatus @default(PENDING)
   createdAt DateTime @default(now())
-  collection Collection @relation(fields: [collectionId], references: [id])
-  giver User @relation(fields: [giverId], references: [id])
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  giver User @relation(fields: [giverId], references: [id], onDelete: Cascade)
   @@index([giverId, status])
 }

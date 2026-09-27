@@ -1,0 +1,8 @@
+ALTER TABLE "Collection" DROP CONSTRAINT "Collection_userId_fkey";
+ALTER TABLE "Collection" ADD CONSTRAINT "Collection_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE "Gift" DROP CONSTRAINT "Gift_collectionId_fkey";
+ALTER TABLE "Gift" ADD CONSTRAINT "Gift_collectionId_fkey" FOREIGN KEY ("collectionId") REFERENCES "Collection"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE "Gift" DROP CONSTRAINT "Gift_giverId_fkey";
+ALTER TABLE "Gift" ADD CONSTRAINT "Gift_giverId_fkey" FOREIGN KEY ("giverId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
