@@ -9,8 +9,13 @@ const sortOptions = [
   { label: 'Alphabétique', value: 'alphabetical' },
   { label: 'Rareté', value: 'rarity' },
   { label: 'Possédées', value: 'owned' },
+  { label: 'Quantité', value: 'quantity' },
 ]
 const sortedCards = computed(() => {
+  const quantities = new Map<string, number>()
+  for (const card of collection.value?.items ?? []) {
+    quantities.set(card.cardId, (quantities.get(card.cardId) ?? 0) + 1)
+  }
   const ownedIds = new Set(collection.value?.items.map((card) => card.cardId))
   const holographicIds = new Set(
     collection.value?.items
@@ -18,6 +23,11 @@ const sortedCards = computed(() => {
       .map((card) => card.cardId),
   )
   return [...(collection.value?.cards ?? [])].sort((a, b) => {
+    if (sortBy.value === 'quantity') {
+      const quantityOrder =
+        (quantities.get(b.id) ?? 0) - (quantities.get(a.id) ?? 0)
+      if (quantityOrder) return quantityOrder
+    }
     if (sortBy.value === 'rarity') {
       const rarityOrder =
         Number(holographicIds.has(b.id)) - Number(holographicIds.has(a.id))
