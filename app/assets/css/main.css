@@ -395,6 +395,7 @@ a {
   transform: translateY(3%) scale(1.06);
 }
 .card-image img[src='/images/marie-claude.jpg'],
+.card-image img[src='/images/amandine-portrait.png'],
 .card-image img[src='/images/eva.jpg'],
 .card-image img[src='/images/margaux.jpeg'],
 .card-image img[src='/images/aurore.jpeg'] {

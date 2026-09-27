@@ -72,6 +72,12 @@
     "imageUrl": "/images/ana-portrait.png"
   },
   {
+    "id": "guest-amandine",
+    "name": "Amandine",
+    "description": "Amie des mariés - L'atelier n°8\nAncienne boss de la mariée",
+    "imageUrl": "/images/amandine-portrait.png"
+  },
+  {
     "id": "guest-cirilo",
     "name": "Cirilo",
     "description": "Ami des mariés\nDésagréable",
