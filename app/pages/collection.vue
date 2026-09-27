@@ -116,7 +116,7 @@ onUnmounted(() => {
       <h1 class="hero-title">Votre collection.</h1>
       <p class="intro-copy">Chaque carte, une personne à rencontrer.</p>
     </div>
-    <div class="mb-6 flex items-center justify-end gap-3">
+    <div class="collection-sort">
       <label for="collection-sort" class="text-sm">Trier par</label>
       <USelect
         id="collection-sort"

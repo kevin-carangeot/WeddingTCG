@@ -335,13 +335,20 @@ a {
   padding-left: 0;
   padding-right: 0;
 }
+.collection-sort {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
 .collection-summary {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   color: #a99ba4;
   font-size: 12px;
-  margin: 26px 0 20px;
+  margin: 16px 0 20px;
   padding-bottom: 16px;
   border-bottom: 1px solid #ffffff0d;
 }
