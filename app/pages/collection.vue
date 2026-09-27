@@ -5,6 +5,11 @@ const { collection, refresh } = useCollection()
 const loading = ref(true)
 const error = ref<string | null>(null)
 const selectedId = ref<string | null>(null)
+const modalOpen = ref(false)
+const flipped = ref(false)
+const selectedCard = computed(() =>
+  collection.value?.cards.find((card) => card.id === selectedId.value),
+)
 const receivedCardId = useState<string | null>('received-card-id', () => null)
 const highlightedId = ref<string | null>(null)
 let scrollFrame: number | null = null
@@ -55,16 +60,15 @@ const unique = computed(
 function copies(id: string) {
   return collection.value?.items.filter((c) => c.cardId === id) ?? []
 }
-async function select(id: string) {
+function select(id: string) {
   if (!copies(id).length) return
   selectedId.value = id
-  await nextTick()
-  document.getElementById(`gift-back-${id}`)?.focus()
+  flipped.value = false
+  modalOpen.value = true
 }
-async function showFront(id: string) {
-  selectedId.value = null
+async function restoreCardFocus() {
   await nextTick()
-  document.getElementById(`card-front-${id}`)?.focus()
+  document.getElementById(`card-front-${selectedId.value}`)?.focus()
 }
 async function load() {
   loading.value = true
@@ -147,61 +151,112 @@ onUnmounted(() => {
         :key="card.id"
         class="collection-card"
         :class="{
-          'is-flipped': selectedId === card.id,
           'is-highlighted': highlightedId === card.id,
         }"
       >
-        <div class="collection-card-turn">
-          <div
-            class="collection-card-front"
-            :inert="selectedId === card.id"
-            :aria-hidden="selectedId === card.id"
-          >
-            <UButton
-              :id="`card-front-${card.id}`"
-              variant="link"
-              color="neutral"
-              :aria-label="`${card.name}, ${copies(card.id).length} exemplaires`"
-              :disabled="!copies(card.id).length"
-              class="card-button"
-              @click="select(card.id)"
-            >
-              <GameCard
-                touch-tilt
-                :card="card"
-                :locked="!copies(card.id).length"
-                :quantity="copies(card.id).length"
-                :holographic-quantity="
-                  copies(card.id).filter((c) => c.isHolographic).length
-                "
-                :holographic="copies(card.id).some((c) => c.isHolographic)"
-              />
-            </UButton>
-          </div>
-          <div
-            :id="`gift-back-${card.id}`"
-            class="collection-card-back"
-            :tabindex="selectedId === card.id ? 0 : -1"
-            role="group"
-            :aria-label="`Dos de la carte ${card.name}. Cliquez ou appuyez sur Entrée pour revenir au portrait.`"
-            :inert="selectedId !== card.id"
-            :aria-hidden="selectedId !== card.id"
-            @click="showFront(card.id)"
-            @keydown.enter.self.prevent="showFront(card.id)"
-            @keydown.space.self.prevent="showFront(card.id)"
-            @keydown.esc="showFront(card.id)"
-          >
-            <CardGiftBack
-              v-if="selectedId === card.id"
-              :open="true"
-              :card="card"
-              :items="copies(card.id)"
-              @update:open="showFront(card.id)"
-              @claimed="load"
-            />
-          </div>
-        </div>
+        <UButton
+          :id="`card-front-${card.id}`"
+          variant="link"
+          color="neutral"
+          :aria-label="`${card.name}, ${copies(card.id).length} exemplaires`"
+          :disabled="!copies(card.id).length"
+          class="card-button"
+          @click="select(card.id)"
+        >
+          <GameCard
+            touch-tilt
+            :card="card"
+            :locked="!copies(card.id).length"
+            :quantity="copies(card.id).length"
+            :holographic-quantity="
+              copies(card.id).filter((c) => c.isHolographic).length
+            "
+            :holographic="copies(card.id).some((c) => c.isHolographic)"
+          />
+        </UButton>
       </div>
     </div>
+    <UModal
+      v-model:open="modalOpen"
+      :title="selectedCard?.name"
+      description="Admirez votre carte ou affichez son QR code pour l’offrir."
+      :content="{
+        onCloseAutoFocus: (event: Event) => {
+          event.preventDefault()
+          restoreCardFocus()
+        },
+      }"
+      :ui="{
+        content: 'collection-modal',
+      }"
+    >
+      <template #content>
+        <div class="collection-preview-body">
+          <UButton
+            icon="i-lucide-x"
+            color="neutral"
+            variant="ghost"
+            aria-label="Fermer"
+            class="collection-preview-close"
+            @click="modalOpen = false"
+          />
+          <template v-if="selectedCard">
+            <div
+              class="collection-card collection-card-preview"
+              :class="{ 'is-flipped': flipped }"
+            >
+              <div class="collection-card-turn">
+                <div
+                  class="collection-card-front"
+                  :inert="flipped"
+                  :aria-hidden="flipped"
+                >
+                  <GameCard
+                    touch-tilt
+                    :card="selectedCard"
+                    :quantity="copies(selectedCard.id).length"
+                    :holographic-quantity="
+                      copies(selectedCard.id).filter((c) => c.isHolographic)
+                        .length
+                    "
+                    :holographic="
+                      copies(selectedCard.id).some((c) => c.isHolographic)
+                    "
+                  />
+                </div>
+                <div
+                  class="collection-card-back"
+                  :inert="!flipped"
+                  :aria-hidden="!flipped"
+                >
+                  <CardGiftBack
+                    v-if="modalOpen && flipped"
+                    :open="true"
+                    :card="selectedCard"
+                    :items="copies(selectedCard.id)"
+                    @update:open="flipped = false"
+                    @claimed="load"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="collection-preview-actions">
+              <UButton
+                :icon="flipped ? 'i-lucide-rotate-ccw' : 'i-lucide-qr-code'"
+                :aria-label="
+                  flipped ? 'Revenir au portrait' : 'Offrir la carte'
+                "
+                color="neutral"
+                variant="soft"
+                @click="flipped = !flipped"
+                >{{
+                  flipped ? 'Revenir au portrait' : 'Offrir la carte'
+                }}</UButton
+              >
+            </div>
+          </template>
+        </div>
+      </template>
+    </UModal>
   </section>
 </template>

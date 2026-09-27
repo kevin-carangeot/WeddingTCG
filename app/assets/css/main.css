@@ -1206,3 +1206,46 @@ a {
     animation: none;
   }
 }
+
+.collection-modal {
+  width: min(440px, calc(100vw - 24px));
+}
+.collection-card-preview {
+  width: min(100%, 340px, calc((100dvh - 220px) * 0.75));
+  margin-inline: auto;
+}
+.collection-preview-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-card-turn {
+    transition: none;
+  }
+}
+
+.collection-preview-body {
+  position: relative;
+  padding: 40px 24px 24px;
+}
+.collection-preview-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.collection-card-preview .card-caption {
+  padding: 16px;
+}
+.collection-card-preview .card-name {
+  font-size: clamp(20px, 7cqw, 24px);
+}
+.collection-card-preview .card-description {
+  font-size: clamp(12px, 4cqw, 14px);
+}
+
+.collection-card-preview .quantity {
+  font-size: clamp(13px, 4.5cqw, 16px);
+  padding: 5px 9px;
+  gap: 3px;
+}

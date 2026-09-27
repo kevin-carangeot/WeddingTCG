@@ -53,6 +53,11 @@ function mountCollection() {
           props: ['card'],
           template: '<span data-test="card">{{ card.name }}</span>',
         },
+        UModal: {
+          props: ['open', 'title'],
+          emits: ['update:open'],
+          template: `<div v-if="open" role="dialog"><button aria-label="Fermer" @click="$emit('update:open', false)" /><slot name="body" /><slot name="content" /></div>`,
+        },
         CardGiftBack: true,
         UAlert: true,
         USkeleton: true,
@@ -117,5 +122,26 @@ it('puts owned cards first, keeping alphabetical ordering and allowing a return 
   expect(names(wrapper)).toEqual(['Alice', 'Béatrice', 'Zoé', 'Émile'])
   await wrapper.get('select').setValue('alphabetical')
   expect(names(wrapper)).toEqual(['Alice', 'Béatrice', 'Émile', 'Zoé'])
+  wrapper.unmount()
+})
+
+it('opens the portrait before allowing the QR flip and resets it when reopened', async () => {
+  const wrapper = mountCollection()
+  await flushPromises()
+  await wrapper.get('#card-front-Alice').trigger('click')
+  const dialog = wrapper.get('[role="dialog"]')
+  expect(dialog.text()).toContain('Alice')
+  expect(dialog.find('card-gift-back-stub').exists()).toBe(false)
+  await dialog.get('[aria-label="Offrir la carte"]').trigger('click')
+  expect(dialog.find('card-gift-back-stub').exists()).toBe(true)
+  await dialog.get('[aria-label="Revenir au portrait"]').trigger('click')
+  expect(dialog.find('card-gift-back-stub').exists()).toBe(false)
+  await dialog.get('[aria-label="Offrir la carte"]').trigger('click')
+  await dialog.get('[aria-label="Fermer"]').trigger('click')
+  expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  await wrapper.get('#card-front-Alice').trigger('click')
+  expect(
+    wrapper.get('[role="dialog"]').find('card-gift-back-stub').exists(),
+  ).toBe(false)
   wrapper.unmount()
 })
