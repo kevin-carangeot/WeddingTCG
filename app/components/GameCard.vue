@@ -140,8 +140,14 @@ function updateReflection(
   card.style.setProperty('--holo-shift-x', `${25 + x * 50}%`)
   card.style.setProperty('--holo-shift-y', `${25 + y * 50}%`)
   const rotationRange = props.touchTilt ? 30 : 10
-  card.style.setProperty('--holo-rotate-x', `${(0.5 - y) * rotationRange}deg`)
-  card.style.setProperty('--holo-rotate-y', `${(x - 0.5) * rotationRange}deg`)
+  const tiltX = gesture?.active
+    ? Math.max(-0.5, Math.min(0.5, (clientX - gesture.startX) / bounds.width))
+    : x - 0.5
+  const tiltY = gesture?.active
+    ? Math.max(-0.5, Math.min(0.5, (clientY - gesture.startY) / bounds.height))
+    : y - 0.5
+  card.style.setProperty('--holo-rotate-x', `${-tiltY * rotationRange}deg`)
+  card.style.setProperty('--holo-rotate-y', `${tiltX * rotationRange}deg`)
   card.classList.add('is-holo-active')
 }
 

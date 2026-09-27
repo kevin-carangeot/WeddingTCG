@@ -151,3 +151,22 @@ it('activates popup touch tilt immediately without waiting for a hold timer', as
   expect(wrapper.classes()).not.toContain('is-holo-active')
   wrapper.unmount()
 })
+
+it('uses the initial touch as the neutral tilt position even away from the center', async () => {
+  const { wrapper } = touchCard()
+  await wrapper.setProps({ touchTiltDelay: 0 })
+  const start = { ...finger, clientX: 40, clientY: 60 }
+  await wrapper.trigger('pointerdown', start)
+  const style = (wrapper.element as HTMLElement).style
+  expect(Number.parseFloat(style.getPropertyValue('--holo-rotate-x'))).toBe(0)
+  expect(Number.parseFloat(style.getPropertyValue('--holo-rotate-y'))).toBe(0)
+  await wrapper.trigger('pointermove', { ...start, clientX: 80, clientY: 90 })
+  expect(style.getPropertyValue('--holo-rotate-x')).toBe('-3deg')
+  expect(style.getPropertyValue('--holo-rotate-y')).toBe('6deg')
+  expect(style.getPropertyValue('--holo-x')).toBe('40%')
+  expect(style.getPropertyValue('--holo-y')).toBe('30%')
+  await wrapper.trigger('pointerup', start)
+  await wrapper.trigger('pointerdown', { ...start, clientX: 160, clientY: 240 })
+  expect(Number.parseFloat(style.getPropertyValue('--holo-rotate-y'))).toBe(0)
+  wrapper.unmount()
+})
