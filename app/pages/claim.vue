@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { z } from 'zod'
-import type { UserState } from '../../shared/types/game'
+import type { OwnedCard, UserState } from '../../shared/types/game'
 import { errorMessage } from '../utils/errors'
 const route = useRoute()
 const { api, setUser } = useUser()
 const { refresh } = useCollection()
 const toast = useToast()
 const error = ref<string | null>(null)
+const receivedCardId = useState<string | null>('received-card-id', () => null)
 onMounted(async () => {
   const token = z.uuid().safeParse(route.query.token)
   if (!token.success) {
@@ -14,11 +15,13 @@ onMounted(async () => {
     return
   }
   try {
-    const response = await api<{ user: UserState; alreadyClaimed: boolean }>(
-      `/api/gifts/${token.data}/claim`,
-      { method: 'POST' },
-    )
+    const response = await api<{
+      card: OwnedCard
+      user: UserState
+      alreadyClaimed: boolean
+    }>(`/api/gifts/${token.data}/claim`, { method: 'POST' })
     setUser(response.user)
+    receivedCardId.value = response.card.cardId
     await refresh().catch(() => {})
     toast.add({
       title: response.alreadyClaimed

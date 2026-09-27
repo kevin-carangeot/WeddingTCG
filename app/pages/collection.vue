@@ -1,9 +1,18 @@
 <script setup lang="ts">
+import { onUnmounted } from 'vue'
 import { errorMessage } from '../utils/errors'
 const { collection, refresh } = useCollection()
 const loading = ref(true)
 const error = ref<string | null>(null)
 const selectedId = ref<string | null>(null)
+const receivedCardId = useState<string | null>('received-card-id', () => null)
+const highlightedId = ref<string | null>(null)
+let scrollFrame: number | null = null
+let disposed = false
+function clearHighlight() {
+  highlightedId.value = null
+}
+const dismissEvents = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const
 const sortBy = ref('alphabetical')
 const sortOptions = [
   { label: 'Alphabétique', value: 'alphabetical' },
@@ -68,7 +77,37 @@ async function load() {
     loading.value = false
   }
 }
-onMounted(load)
+onMounted(async () => {
+  for (const event of dismissEvents) {
+    window.addEventListener(event, clearHighlight, {
+      passive: true,
+      capture: true,
+    })
+  }
+  await load()
+  if (disposed) return
+  const cardId = receivedCardId.value
+  receivedCardId.value = null
+  if (!cardId || !copies(cardId).length) return
+  highlightedId.value = cardId
+  await nextTick()
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = requestAnimationFrame(() => {
+      if (highlightedId.value !== cardId) return
+      document.getElementById(`collection-card-${cardId}`)?.scrollIntoView({
+        behavior: 'instant',
+        block: 'center',
+      })
+    })
+  })
+})
+onUnmounted(() => {
+  disposed = true
+  if (scrollFrame !== null) cancelAnimationFrame(scrollFrame)
+  for (const event of dismissEvents) {
+    window.removeEventListener(event, clearHighlight, true)
+  }
+})
 </script>
 <template>
   <section class="collection-page">
@@ -104,9 +143,13 @@ onMounted(load)
     <div v-else class="cards-grid">
       <div
         v-for="card in sortedCards"
+        :id="`collection-card-${card.id}`"
         :key="card.id"
         class="collection-card"
-        :class="{ 'is-flipped': selectedId === card.id }"
+        :class="{
+          'is-flipped': selectedId === card.id,
+          'is-highlighted': highlightedId === card.id,
+        }"
       >
         <div class="collection-card-turn">
           <div

@@ -18,20 +18,27 @@ const collection = ref({
     { cardId: 'Alice', isHolographic: false },
   ],
 })
+const receivedCardId = ref<string | null>(null)
 beforeEach(() => {
+  receivedCardId.value = null
   vi.stubGlobal('ref', ref)
   vi.stubGlobal('computed', computed)
   vi.stubGlobal('nextTick', nextTick)
   vi.stubGlobal('onMounted', onMounted)
+  vi.stubGlobal('useState', () => receivedCardId)
   vi.stubGlobal('useCollection', () => ({
     collection,
     refresh: vi.fn().mockResolvedValue(undefined),
   }))
 })
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
 
 function mountCollection() {
   return mount(Collection, {
+    attachTo: document.body,
     global: {
       stubs: {
         UButton: { template: '<button><slot /></button>' },
@@ -67,6 +74,29 @@ it('sorts the collection alphabetically by default, using French name ordering',
     'Alice',
     'Béatrice',
   ])
+  wrapper.unmount()
+})
+
+it('centers the received card and keeps its highlight through automatic scrolling', async () => {
+  receivedCardId.value = 'Zoé'
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+    callback(0)
+    return 1
+  })
+  vi.stubGlobal('cancelAnimationFrame', vi.fn())
+  const scroll = vi.spyOn(HTMLElement.prototype, 'scrollIntoView')
+  const wrapper = mountCollection()
+  await flushPromises()
+  const card = wrapper.get('#collection-card-Zoé')
+  expect(scroll).toHaveBeenCalledWith({ behavior: 'instant', block: 'center' })
+  expect(scroll.mock.instances[0]).toBe(card.element)
+  expect(receivedCardId.value).toBeNull()
+  window.dispatchEvent(new Event('scroll'))
+  await nextTick()
+  expect(card.classes()).toContain('is-highlighted')
+  window.dispatchEvent(new Event('wheel'))
+  await nextTick()
+  expect(card.classes()).not.toContain('is-highlighted')
   wrapper.unmount()
 })
 
