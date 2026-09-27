@@ -9,6 +9,7 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'fr' },
       title: 'A & K - La collection des invités',
+      link: [{ rel: 'icon', type: 'image/png', href: '/images/ak-monogramme.png' }],
       meta: [
         {
           name: 'viewport',
