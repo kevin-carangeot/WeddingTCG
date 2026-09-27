@@ -20,7 +20,7 @@
   {
     "id": "guest-mathieu",
     "name": "Mathieu",
-    "description": "Flower-men et Cousin du marié\nAdore les chemises hawaïennes",
+    "description": "Flower-men et Cousin du marié\nAdore les chemises hawaïennes et les pizzas aux sapinettes",
     "imageUrl": "/images/mathieu.jpg"
   },
   {
@@ -62,7 +62,7 @@
   {
     "id": "guest-anais",
     "name": "Anaïs",
-    "description": "Amie des mariés\nExerce son métier sur son mec",
+    "description": "Amie des mariés\nExerce son métier aussi en dehors des heures de travail",
     "imageUrl": "/images/anais.png"
   },
   {
@@ -86,7 +86,7 @@
   {
     "id": "guest-corine",
     "name": "Corine",
-    "description": "Maman du marié",
+    "description": "Maman du marié\nAdore la couleur terracotta",
     "imageUrl": "/images/corine.jpg"
   },
   {
@@ -98,7 +98,7 @@
   {
     "id": "guest-christelle-r",
     "name": "Christelle R",
-    "description": "Tante du marié",
+    "description": "Tante du marié\nAdore les animaux",
     "imageUrl": "/images/guest-placeholder.svg"
   },
   {
@@ -122,7 +122,7 @@
   {
     "id": "guest-christelle-g",
     "name": "Christelle G",
-    "description": "Maman de la mariée",
+    "description": "Maman de la mariée\nFait les meilleurs tiramisus et mousses au chocolat",
     "imageUrl": "/images/guest-placeholder.svg"
   },
   {
@@ -326,7 +326,7 @@
   {
     "id": "guest-johanna-g",
     "name": "Johanna G",
-    "description": "Amie des mariés",
+    "description": "Amie des mariés\nDaronne",
     "imageUrl": "/images/guest-placeholder.svg"
   },
   {

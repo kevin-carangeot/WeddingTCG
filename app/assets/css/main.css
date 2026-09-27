@@ -457,6 +457,7 @@ a {
 }
 .card-image img[src='/images/hugo.jpg'] {
   object-position: center 65%;
+  transform: translateX(3%) scale(1.08);
 }
 .card-image img[src='/images/corine.jpg'] {
   object-position: center 88%;
