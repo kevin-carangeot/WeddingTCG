@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onUnmounted } from 'vue'
 import type { CardDefinition } from '../../shared/types/game'
 import cardImages from '../assets/card-images.json'
 const optimizedImages: Record<string, string> = cardImages
@@ -7,9 +8,99 @@ const props = defineProps<{
   holographic?: boolean
   locked?: boolean
   quantity?: number
+  touchTilt?: boolean
 }>()
+let holdTimer: ReturnType<typeof setTimeout> | null = null
+let gesture: {
+  id: number
+  card: HTMLElement
+  bounds: DOMRect
+  x: number
+  y: number
+  startX: number
+  startY: number
+  active: boolean
+} | null = null
+let suppressClick = false
+
+function beginTouch(event: PointerEvent) {
+  suppressClick = false
+  if (
+    !props.touchTilt ||
+    !props.holographic ||
+    props.locked ||
+    event.pointerType !== 'touch' ||
+    event.isPrimary === false ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+    return
+  const card = event.currentTarget as HTMLElement
+  gesture = {
+    id: event.pointerId,
+    card,
+    bounds: card.getBoundingClientRect(),
+    x: event.clientX,
+    y: event.clientY,
+    startX: event.clientX,
+    startY: event.clientY,
+    active: false,
+  }
+  card.setPointerCapture?.(event.pointerId)
+  holdTimer = setTimeout(() => {
+    holdTimer = null
+    if (!gesture) return
+    gesture.active = true
+    suppressClick = true
+    updateReflection(gesture.card, gesture.bounds, gesture.x, gesture.y)
+  }, 300)
+}
+
+function endTouch(event: PointerEvent) {
+  if (!gesture || gesture.id !== event.pointerId) return
+  if (holdTimer !== null) clearTimeout(holdTimer)
+  holdTimer = null
+  const card = gesture.card
+  gesture = null
+  clearReflection(card)
+  if (card.hasPointerCapture?.(event.pointerId))
+    card.releasePointerCapture(event.pointerId)
+}
+
+function handleClick(event: MouseEvent) {
+  if (!suppressClick) return
+  suppressClick = false
+  event.preventDefault()
+  event.stopImmediatePropagation()
+}
+function preventHeldScroll(event: TouchEvent) {
+  if (gesture?.active && event.cancelable) event.preventDefault()
+}
+onUnmounted(() => {
+  if (holdTimer !== null) clearTimeout(holdTimer)
+  gesture = null
+})
 
 function moveReflection(event: PointerEvent) {
+  if (event.pointerType === 'touch') {
+    if (!gesture || gesture.id !== event.pointerId) return
+    if (
+      Math.hypot(
+        event.clientX - gesture.startX,
+        event.clientY - gesture.startY,
+      ) > 8
+    ) {
+      suppressClick = true
+      if (!gesture.active && holdTimer !== null) {
+        clearTimeout(holdTimer)
+        holdTimer = null
+      }
+    }
+    gesture.x = event.clientX
+    gesture.y = event.clientY
+    if (gesture.active)
+      updateReflection(gesture.card, gesture.bounds, gesture.x, gesture.y)
+    return
+  }
   if (
     !props.holographic ||
     props.locked ||
@@ -20,14 +111,18 @@ function moveReflection(event: PointerEvent) {
 
   const card = event.currentTarget as HTMLElement
   const bounds = card.getBoundingClientRect()
-  const x = Math.max(
-    0,
-    Math.min(1, (event.clientX - bounds.left) / bounds.width),
-  )
-  const y = Math.max(
-    0,
-    Math.min(1, (event.clientY - bounds.top) / bounds.height),
-  )
+  updateReflection(card, bounds, event.clientX, event.clientY)
+}
+
+function updateReflection(
+  card: HTMLElement,
+  bounds: DOMRect,
+  clientX: number,
+  clientY: number,
+) {
+  if (!bounds.width || !bounds.height) return
+  const x = Math.max(0, Math.min(1, (clientX - bounds.left) / bounds.width))
+  const y = Math.max(0, Math.min(1, (clientY - bounds.top) / bounds.height))
   card.style.setProperty('--holo-x', `${x * 100}%`)
   card.style.setProperty('--holo-y', `${y * 100}%`)
   card.style.setProperty('--holo-shift-x', `${25 + x * 50}%`)
@@ -38,7 +133,10 @@ function moveReflection(event: PointerEvent) {
 }
 
 function resetReflection(event: PointerEvent) {
-  const card = event.currentTarget as HTMLElement
+  if (gesture) return
+  clearReflection(event.currentTarget as HTMLElement)
+}
+function clearReflection(card: HTMLElement) {
   card.classList.remove('is-holo-active')
   for (const property of [
     '--holo-x',
@@ -54,10 +152,22 @@ function resetReflection(event: PointerEvent) {
 <template>
   <article
     class="game-card"
-    :class="{ holographic: holographic && !locked, locked }"
+    :class="{
+      holographic: holographic && !locked,
+      locked,
+      'touch-tilt': touchTilt && holographic && !locked,
+    }"
+    @pointerdown="beginTouch"
+    @touchmove="preventHeldScroll"
     @pointermove="moveReflection"
     @pointerleave="resetReflection"
-    @pointercancel="resetReflection"
+    @pointerup="endTouch"
+    @pointercancel="endTouch"
+    @lostpointercapture="endTouch"
+    @click.capture="handleClick"
+    @contextmenu="
+      touchTilt && holographic && !locked && $event.preventDefault()
+    "
   >
     <div class="card-image">
       <img
@@ -65,6 +175,7 @@ function resetReflection(event: PointerEvent) {
         :srcset="locked ? undefined : optimizedImages[card.imageUrl]"
         :alt="locked ? 'Invité à découvrir' : card.name"
         loading="lazy"
+        :draggable="false"
       />
       <div
         v-if="holographic && !locked"

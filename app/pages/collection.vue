@@ -113,7 +113,7 @@ onUnmounted(() => {
   <section class="collection-page">
     <div class="page-intro">
       <p class="eyebrow">LES VISAGES DE CETTE JOURNÉE</p>
-      <h1 class="hero-title">Votre collection.</h1>
+      <h1 class="hero-title">Votre collection</h1>
       <p class="intro-copy">Chaque carte, une personne à rencontrer.</p>
     </div>
     <div class="collection-sort">
@@ -167,6 +167,7 @@ onUnmounted(() => {
               @click="select(card.id)"
             >
               <GameCard
+                touch-tilt
                 :card="card"
                 :locked="!copies(card.id).length"
                 :quantity="copies(card.id).length"

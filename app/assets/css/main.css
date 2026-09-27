@@ -48,11 +48,10 @@ a {
   letter-spacing: 2.5px;
   color: #928c91;
 }
-.header-dot {
-  width: 5px;
-  height: 5px;
-  background: #a46877;
-  border-radius: 50%;
+.header-heart {
+  width: 12px;
+  height: 12px;
+  color: #ca8798;
 }
 .page-intro {
   text-align: center;
@@ -541,6 +540,10 @@ a {
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
+}
+.game-card.touch-tilt {
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .holographic.is-holo-active {
   transition:

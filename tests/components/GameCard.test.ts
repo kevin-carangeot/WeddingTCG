@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import GameCard from '../../app/components/GameCard.vue'
 
@@ -8,6 +8,101 @@ const card = {
   description: '',
   imageUrl: '/images/roger-portrait.png',
 }
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+})
+
+function touchCard(touchTilt = true, locked = false) {
+  vi.useFakeTimers()
+  const click = vi.fn()
+  const wrapper = mount(GameCard, {
+    props: { card, holographic: true, touchTilt, locked },
+    attrs: { onClick: click },
+    global: { stubs: { UIcon: true } },
+  })
+  vi.spyOn(wrapper.element, 'getBoundingClientRect').mockReturnValue({
+    left: 0,
+    top: 0,
+    width: 200,
+    height: 300,
+  } as DOMRect)
+  return { wrapper, click }
+}
+const finger = {
+  pointerType: 'touch',
+  pointerId: 1,
+  isPrimary: true,
+  button: 0,
+  clientX: 100,
+  clientY: 150,
+}
+
+it('tilts a held collection card, resets on release, and suppresses the resulting click', async () => {
+  const { wrapper, click } = touchCard()
+  await wrapper.trigger('pointerdown', finger)
+  await vi.advanceTimersByTimeAsync(300)
+  await wrapper.trigger('pointermove', { ...finger, clientX: 200, clientY: 0 })
+  expect(wrapper.classes()).toContain('is-holo-active')
+  expect(
+    (wrapper.element as HTMLElement).style.getPropertyValue('--holo-rotate-y'),
+  ).toBe('5deg')
+  await wrapper.trigger('pointerup', finger)
+  expect(wrapper.classes()).not.toContain('is-holo-active')
+  expect(
+    (wrapper.element as HTMLElement).style.getPropertyValue('--holo-rotate-y'),
+  ).toBe('')
+  await wrapper.trigger('click')
+  expect(click).not.toHaveBeenCalled()
+  await wrapper.trigger('pointerdown', finger)
+  await wrapper.trigger('pointerup', finger)
+  await wrapper.trigger('click')
+  expect(click).toHaveBeenCalledOnce()
+  wrapper.unmount()
+})
+
+it('leaves brief taps and booster gestures available without activating touch tilt', async () => {
+  for (const touchTilt of [true, false]) {
+    const { wrapper, click } = touchCard(touchTilt)
+    await wrapper.trigger('pointerdown', finger)
+    if (!touchTilt) await vi.advanceTimersByTimeAsync(300)
+    await wrapper.trigger('pointerup', finger)
+    await wrapper.trigger('click')
+    expect(wrapper.classes()).not.toContain('is-holo-active')
+    expect(click).toHaveBeenCalledOnce()
+    wrapper.unmount()
+  }
+})
+
+it('allows immediate scrolling and cancels the hold when a swipe starts', async () => {
+  const { wrapper, click } = touchCard()
+  await wrapper.trigger('pointerdown', finger)
+  await wrapper.trigger('pointermove', { ...finger, clientY: 180 })
+  const swipe = new Event('touchmove', { bubbles: true, cancelable: true })
+  wrapper.element.dispatchEvent(swipe)
+  expect(swipe.defaultPrevented).toBe(false)
+  await vi.advanceTimersByTimeAsync(500)
+  expect(wrapper.classes()).not.toContain('is-holo-active')
+  await wrapper.trigger('pointercancel', finger)
+  await wrapper.trigger('click')
+  expect(click).not.toHaveBeenCalled()
+  wrapper.unmount()
+})
+
+it('prevents page scrolling only during an active hold and resets on cancellation', async () => {
+  const { wrapper } = touchCard()
+  await wrapper.trigger('pointerdown', finger)
+  await vi.advanceTimersByTimeAsync(300)
+  const tiltMove = new Event('touchmove', { bubbles: true, cancelable: true })
+  wrapper.element.dispatchEvent(tiltMove)
+  expect(tiltMove.defaultPrevented).toBe(true)
+  await wrapper.trigger('pointercancel', finger)
+  expect(wrapper.classes()).not.toContain('is-holo-active')
+  const scrollMove = new Event('touchmove', { bubbles: true, cancelable: true })
+  wrapper.element.dispatchEvent(scrollMove)
+  expect(scrollMove.defaultPrevented).toBe(false)
+  wrapper.unmount()
+})
 
 it('loads the optimized portrait while keeping the original URL for framing and fallback', () => {
   const wrapper = mount(GameCard, {

@@ -7,7 +7,7 @@ const { identityError } = useUser()
       <header class="site-header">
         <NuxtLink to="/" class="wordmark">A <span>&</span> K</NuxtLink
         ><span class="header-caption">La collection des invités</span
-        ><span class="header-dot" aria-hidden="true" />
+        ><UIcon name="i-lucide-heart" class="header-heart" aria-hidden="true" />
       </header>
       <main id="main">
         <UAlert
