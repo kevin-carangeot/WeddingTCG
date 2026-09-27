@@ -1188,6 +1188,55 @@ a {
     0 0 20px #dfbdff88,
     0 0 38px #ffe4a444;
 }
+.pack-holo-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.pack-holo-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  background: #fff1bd;
+  clip-path: polygon(
+    50% 0%,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0% 50%,
+    39% 39%
+  );
+  filter: drop-shadow(0 0 6px #ffe4a4);
+  animation: pack-holo-spark 520ms var(--spark-delay) ease-out both;
+}
+.pack-holo-spark:nth-child(even) {
+  width: 11px;
+  height: 11px;
+  background: #e4caff;
+}
+@keyframes pack-holo-spark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateX(65px)
+      scale(0.3);
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--spark-angle))
+      translateX(var(--spark-distance)) scale(1.3);
+  }
+}
 @keyframes pack-holo-pulse {
   0% {
     opacity: 0.3;
@@ -1203,6 +1252,9 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .pack-holo-sparks {
+    display: none;
+  }
   .is-holo-opening .pack-halo {
     animation: none;
   }

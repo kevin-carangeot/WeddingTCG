@@ -47,6 +47,18 @@ defineExpose({ animate, resetAnimation })
     :class="{ 'is-opening': animating, 'is-holo-opening': holoOpening }"
   >
     <div class="pack-halo" />
+    <div v-if="holoOpening" class="pack-holo-sparks" aria-hidden="true">
+      <span
+        v-for="spark in 16"
+        :key="spark"
+        class="pack-holo-spark"
+        :style="{
+          '--spark-angle': `${spark * 22.5}deg`,
+          '--spark-distance': `${125 + (spark % 3) * 25}px`,
+          '--spark-delay': `${(spark % 4) * 35}ms`,
+        }"
+      />
+    </div>
     <UButton
       class="pack-action"
       variant="link"

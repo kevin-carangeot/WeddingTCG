@@ -42,9 +42,12 @@ it('adds a special halo only for a pack containing a holographic card and clears
   try {
     await pack.animate(true)
     expect(wrapper.classes()).toContain('is-holo-opening')
+    expect(wrapper.find('.pack-holo-sparks').exists()).toBe(true)
+    expect(animate.mock.calls[0]?.[1]).toMatchObject({ duration: 650 })
     pack.resetAnimation()
     await wrapper.vm.$nextTick()
     expect(wrapper.classes()).not.toContain('is-holo-opening')
+    expect(wrapper.find('.pack-holo-sparks').exists()).toBe(false)
     await pack.animate(false)
     expect(wrapper.classes()).not.toContain('is-holo-opening')
   } finally {
