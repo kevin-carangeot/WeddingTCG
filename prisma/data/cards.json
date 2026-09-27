@@ -128,7 +128,7 @@
   {
     "id": "guest-jean-claude",
     "name": "Jean-Claude",
-    "description": "Oncle du marié\nPossède un étang",
+    "description": "Oncle du marié\nPossède un étang et des poules",
     "imageUrl": "/images/jean-claude.jpg"
   },
   {
@@ -164,7 +164,7 @@
   {
     "id": "guest-david",
     "name": "David",
-    "description": "Oncle de la mariée\nN'a jamais voulu se faire appeler Tonton",
+    "description": "Oncle de la mariée\nGeek et footballeur",
     "imageUrl": "/images/david.jpg"
   },
   {
@@ -284,7 +284,7 @@
   {
     "id": "guest-charly",
     "name": "Charly",
-    "description": "Ami des mariés - Les Brank's\nL'intello des Brank's",
+    "description": "Ami des mariés - Les Brank's\nL'intello des Brank's et n'est pas mauvais au palet",
     "imageUrl": "/images/charly-portrait.png"
   },
   {
