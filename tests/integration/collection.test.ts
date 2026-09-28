@@ -38,7 +38,7 @@ it('hides the secret and awards exactly one copy when all ordinary cards are col
     expect(
       result.cards.find((card) => card.id === 'guest-aurore-kevin')
         ?.description,
-    ).toContain('Merci de faire partie de notre histoire ❤️')
+    ).toContain('Merci de faire partie de notre histoire. ❤️')
     expect(
       result.items.filter((item) => item.cardId === 'guest-aurore-kevin'),
     ).toHaveLength(1)
