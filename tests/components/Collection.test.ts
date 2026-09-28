@@ -177,7 +177,7 @@ it('reveals the couple reward only when every distinct card is owned, and celebr
     expect(dialog.text()).toContain("Mariage d'Aurore & Kévin")
     expect(dialog.text()).toContain('10.10.2026')
     expect(dialog.text()).toContain(
-      'Tu as réuni tout le monde. Merci de faire partie de notre histoire ❤️',
+      'Bravo, tu as réuni tout le monde. Merci de faire partie de notre histoire ❤️',
     )
     await dialog.get('[aria-label="Fermer"]').trigger('click')
     for (const sort of ['alphabetical', 'rarity', 'owned', 'quantity']) {

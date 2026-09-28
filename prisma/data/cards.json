@@ -8,13 +8,13 @@
   {
     "id": "guest-marie-claude",
     "name": "Marie-Claude",
-    "description": "Grand-mère de la mariée\nMC Créations de Mamie",
+    "description": "Grand-mère de la mariée\nMC Créations de Mamie, allez voir son super site internet",
     "imageUrl": "/images/marie-claude.jpg"
   },
   {
     "id": "guest-justine",
     "name": "Justine",
-    "description": "Demoiselle d'honneur et Cousine du marié\nN'est pas raciste, mais....",
+    "description": "Demoiselle d'honneur et Cousine du marié\nN'est pas raciste, mais...",
     "imageUrl": "/images/justine-portrait.png"
   },
   {
@@ -26,7 +26,7 @@
   {
     "id": "guest-laura",
     "name": "Laura",
-    "description": "Belle-cousine du marié\nLa médecin",
+    "description": "Belle-cousine du marié\nMédecin",
     "imageUrl": "/images/laura.jpg"
   },
   {
@@ -44,7 +44,7 @@
   {
     "id": "guest-franklyn",
     "name": "Franklyn",
-    "description": "Ami des mariés - Les Jeannettois\nAdore Paris et surtout la Tour Eiffel",
+    "description": "Ami des mariés - Les Jeannettois\nAdore Paris, surtout la Tour Eiffel",
     "imageUrl": "/images/franklyn.png"
   },
   {
@@ -56,13 +56,13 @@
   {
     "id": "guest-julien-p",
     "name": "Julien P",
-    "description": "Ami des mariés - Les Jeannettois\nConnaît la mariée depuis le berceau",
+    "description": "Ami des mariés - Les Jeannettois\nOfficiellement un ami, officieusement le frère caché de la mariée",
     "imageUrl": "/images/julien-p-portrait.png"
   },
   {
     "id": "guest-anais",
     "name": "Anaïs",
-    "description": "Amie des mariés\nExerce son métier aussi en dehors des heures de travail",
+    "description": "Amie des mariés\nExerce son métier aussi à la maison",
     "imageUrl": "/images/anais.png"
   },
   {
@@ -86,7 +86,7 @@
   {
     "id": "guest-sylvie",
     "name": "Sylvie",
-    "description": "Tante du marié\nLa plante addict",
+    "description": "Tante du marié\nLes mauvaises herbes ? De super ingrédients pour ses recettes !",
     "imageUrl": "/images/sylvie-portrait.png"
   },
   {
@@ -116,13 +116,13 @@
   {
     "id": "guest-pierre-yves",
     "name": "PYL",
-    "description": "Papa de la mariée\nLe dieu du bois : a réalisé l'urne du mariage",
+    "description": "Papa de la mariée\nLe dieu du bois : a réalisé l'urne du mariage (mettez de l'argent dedans)",
     "imageUrl": "/images/Pierre-Yves.jpg"
   },
   {
     "id": "guest-carole",
     "name": "Carole",
-    "description": "Conjointe du papa de la mariée\nLa propriétaire de cailles",
+    "description": "Conjointe du papa de la mariée\nPossède des cailles",
     "imageUrl": "/images/guest-placeholder.svg"
   },
   {
@@ -194,13 +194,13 @@
   {
     "id": "guest-johanna-p",
     "name": "Johanna P",
-    "description": "Amie des mariés - Les Jeannettois\nL'autrice de la réf \"Fous-la-moi dans la gueule !\"",
+    "description": "Amie des mariés - Les Jeannettois\nAutrice de la réf \"Fous-la-moi dans la gueule !\"",
     "imageUrl": "/images/johanna-p-portrait.png"
   },
   {
     "id": "guest-eva",
     "name": "Eva",
-    "description": "Officiante de cérémonie et Amie des mariés\nLa harceleuse n°1 de la mariée",
+    "description": "Officiante de cérémonie et Amie des mariés\nHarceleuse n°1 de la mariée",
     "imageUrl": "/images/eva.jpg"
   },
   {
@@ -266,13 +266,13 @@
   {
     "id": "guest-bruno",
     "name": "Bruno",
-    "description": "Oncle du marié\nLe flipper addict",
+    "description": "Oncle du marié\nVous connaissez quelqu'un qui vend un Flipper ? Allez le voir!",
     "imageUrl": "/images/bruno.jpg"
   },
   {
     "id": "guest-hugo",
     "name": "Hugo",
-    "description": "Flower-men et Cousin du marié\nLe charot",
+    "description": "Flower-men et Cousin du marié\nCharot",
     "imageUrl": "/images/hugo.jpg"
   },
   {
@@ -290,7 +290,7 @@
   {
     "id": "guest-charly",
     "name": "Charly",
-    "description": "Ami des mariés - Les Brank's\nL'intello des Brank's et n'est pas mauvais au palet",
+    "description": "Ami des mariés - Les Brank's\nL'intello des Brank's, il n'est pas mauvais au palet",
     "imageUrl": "/images/charly-portrait.png"
   },
   {
@@ -338,13 +338,13 @@
   {
     "id": "guest-jeremy",
     "name": "Jérémy",
-    "description": "Garçon d'honneur et Cousin du marié\nLe mauvais joueur",
+    "description": "Garçon d'honneur et Cousin du marié\nLe globe-trotter, parfois (souvent) mauvais joueur",
     "imageUrl": "/images/jeremy-portrait.png"
   },
   {
     "id": "guest-sarah",
     "name": "Sarah",
-    "description": "Témoin et Sœur du marié\nLa femme aux 1001 métiers",
+    "description": "Témoin et Sœur du marié\nUn métier au hasard ? Déjà sur son CV.",
     "imageUrl": "/images/sarah.jpg"
   },
   {
@@ -368,7 +368,7 @@
   {
     "id": "guest-kevin",
     "name": "Kévin",
-    "description": "Marié\nN'a pas pour habitude de se plaindre",
+    "description": "Marié\nN'a pas pour habitude de se plaindre, et adore les pulls",
     "imageUrl": "/images/kevin.png"
   },
   {
@@ -392,13 +392,13 @@
   {
     "id": "guest-aurore-kevin",
     "name": "Mariage d'Aurore & Kévin",
-    "description": "10.10.2026\nTu as réuni tout le monde. Merci de faire partie de notre histoire ❤️",
+    "description": "10.10.2026\nBravo, tu as réuni tout le monde. Merci de faire partie de notre histoire ❤️",
     "imageUrl": "/images/aurore-kevin.jpeg"
   },
   {
     "id": "guest-leonardo",
     "name": "Léonardo",
-    "description": "Enfant préféré des mariés\nAdore s'échapper de son enclos",
+    "description": "Tortue Ninja des mariés\nAdore s'échapper de son enclos",
     "imageUrl": "/images/leonardo.jpg"
   }
 ]

@@ -394,12 +394,19 @@ a {
 .card-image img[src='/images/justine-portrait.png'] {
   transform: translateY(3%) scale(1.06);
 }
+.card-image img[src='/images/jeremy-portrait.png'] {
+  transform: translateY(-3%) scale(1.06);
+}
 .card-image img[src='/images/marie-claude.jpg'],
 .card-image img[src='/images/amandine-portrait.png'],
-.card-image img[src='/images/eva.jpg'],
-.card-image img[src='/images/margaux.jpeg'],
-.card-image img[src='/images/aurore.jpeg'] {
+.card-image img[src='/images/eva.jpg'] {
   object-position: center top;
+}
+.card-image img[src='/images/margaux.jpeg'] {
+  object-position: center 15%;
+}
+.card-image img[src='/images/aurore.jpeg'] {
+  object-position: center 12%;
 }
 .card-image img[src='/images/laurent.jpg'] {
   object-position: center top;
@@ -421,14 +428,18 @@ a {
 }
 .card-image img[src='/images/nahtan.png'] {
   object-position: center 35%;
-  transform: scale(1.6);
+  transform: translateY(-3%) scale(1.6);
   transform-origin: center 20%;
 }
 .card-image img[src='/images/anais.png'] {
-  object-position: center 40%;
+  position: absolute;
+  top: calc(100% - 100cqw * 1888 / 1170);
+  height: auto;
+  transform: scale(1.1);
+  transform-origin: center calc(100% * 1888 / 2532);
 }
 .card-image img[src='/images/julie.jpg'] {
-  object-position: center 20%;
+  object-position: center 28%;
 }
 .card-image img[src='/images/christelle-r.jpg'] {
   object-position: center 25%;
@@ -448,12 +459,16 @@ a {
   transform: scale(1.95);
   transform-origin: center 30%;
 }
-.card-image img[src='/images/romain.jpg'],
 .card-image img[src='/images/kevin.jpg'],
-.card-image img[src='/images/aurelie.jpg'],
 .card-image img[src='/images/jean-claude.jpg'],
 .card-image img[src='/images/laura.jpg'] {
   object-position: center 25%;
+}
+.card-image img[src='/images/romain.jpg'] {
+  object-position: center 33%;
+}
+.card-image img[src='/images/aurelie.jpg'] {
+  object-position: center 33%;
 }
 .card-image img[src='/images/quentin-b.png'] {
   object-position: center top;
@@ -470,7 +485,8 @@ a {
   transform-origin: center top;
 }
 .card-image img[src='/images/nolwenn.jpeg'] {
-  transform: scale(1.1);
+  object-position: center 60%;
+  transform: translateY(-6%) scale(1.1);
   transform-origin: center 40%;
 }
 .card-image img[src='/images/hugo.jpg'] {
@@ -485,7 +501,7 @@ a {
   transform-origin: 30% 30%;
 }
 .card-image img[src='/images/bruno.jpg'] {
-  transform: scale(1.1);
+  transform: translateY(-3%) scale(1.1);
   transform-origin: left 55%;
 }
 .card-image img[src='/images/aurore-kevin.jpeg'] {
