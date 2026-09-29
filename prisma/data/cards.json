@@ -186,12 +186,6 @@
     "imageUrl": "/images/olivia-portrait.png"
   },
   {
-    "id": "guest-flo",
-    "name": "Flo",
-    "description": "Ami des mariés\nCet homme est dangereux : il vous fait boire jusqu'à en vomir.",
-    "imageUrl": "/images/flo.png"
-  },
-  {
     "id": "guest-johanna-p",
     "name": "Johanna P",
     "description": "Amie des mariés - Les Jeannettois\nAutrice de la réf \"Fous-la-moi dans la gueule !\"",

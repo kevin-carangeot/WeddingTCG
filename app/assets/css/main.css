@@ -413,11 +413,6 @@ a {
   transform: scale(1.15);
   transform-origin: left top;
 }
-.card-image img[src='/images/flo.png'] {
-  object-position: center 12%;
-  transform: scale(1.8);
-  transform-origin: 37% 18%;
-}
 .card-image img[src='/images/xavier.png'] {
   transform: scale(2);
   transform-origin: 20% 20%;
