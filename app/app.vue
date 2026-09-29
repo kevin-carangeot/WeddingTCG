@@ -5,9 +5,15 @@ const { identityError } = useUser()
   <UApp>
     <div class="app-shell">
       <header class="site-header">
-        <NuxtLink to="/" class="wordmark">A <span>&</span> K</NuxtLink
-        ><span class="header-caption">La collection des invités</span
-        ><UIcon name="i-lucide-heart" class="header-heart" aria-hidden="true" />
+        <NuxtLink to="/" class="wordmark" aria-label="A et K"
+          >A
+          <UIcon
+            name="i-lucide-heart"
+            class="header-heart"
+            aria-hidden="true"
+          />
+          K</NuxtLink
+        ><span class="header-caption">La collection des invités</span>
       </header>
       <main id="main">
         <UAlert

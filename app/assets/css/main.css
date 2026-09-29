@@ -38,11 +38,6 @@ a {
   color: #e8ded2;
   text-decoration: none;
 }
-.wordmark span {
-  font-size: 19px;
-  font-style: italic;
-  color: #bc7b8b;
-}
 .header-caption {
   font-size: 9px;
   letter-spacing: 2.5px;
@@ -52,6 +47,7 @@ a {
   width: 12px;
   height: 12px;
   color: #ca8798;
+  vertical-align: middle;
 }
 .page-intro {
   text-align: center;
