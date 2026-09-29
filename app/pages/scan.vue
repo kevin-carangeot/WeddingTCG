@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Html5Qrcode } from 'html5-qrcode'
 import { parseClaimUrl } from '../utils/claimUrl'
+import ErrorNotice from '../components/ErrorNotice.vue'
 const active = ref(false)
 const busy = ref(false)
 const error = ref<string | null>(null)
@@ -72,9 +73,9 @@ onBeforeUnmount(() => {
         <p class="scan-copy">La caméra s’ouvre à votre demande.</p>
       </div>
     </div>
-    <UAlert
+    <ErrorNotice
       v-if="error"
-      color="warning"
+      icon="i-lucide-scan-line"
       :description="error"
       class="mb-5 text-left"
     /><UButton

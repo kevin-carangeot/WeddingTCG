@@ -2,6 +2,7 @@
 import { z } from 'zod'
 import type { OwnedCard, UserState } from '../../shared/types/game'
 import { errorMessage } from '../utils/errors'
+import ErrorNotice from '../components/ErrorNotice.vue'
 const route = useRoute()
 const { api, setUser } = useUser()
 const { refresh } = useCollection()
@@ -42,17 +43,18 @@ onMounted(async () => {
     <h1 class="hero-title">
       {{ error ? 'Ce don est indisponible.' : 'Une rencontre arrive…' }}
     </h1>
-    <UAlert
+    <ErrorNotice
       v-if="error"
-      color="warning"
+      icon="i-lucide-gift"
       :description="error"
       class="my-6 text-left"
-    /><UProgress v-else class="my-8" /><UButton
-      v-if="error"
-      size="xl"
-      to="/collection"
-      block
-      >Voir ma collection</UButton
     >
+      <template #action>
+        <UButton to="/collection" variant="soft" icon="i-lucide-arrow-right">
+          Voir ma collection
+        </UButton>
+      </template>
+    </ErrorNotice>
+    <UProgress v-else class="my-8" />
   </section>
 </template>

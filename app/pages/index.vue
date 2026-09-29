@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { BoosterResponse, OwnedCard } from '../../shared/types/game'
 import { errorMessage } from '../utils/errors'
+import ErrorNotice from '../components/ErrorNotice.vue'
 const { user, api, setUser } = useUser()
 const { collection, refresh } = useCollection()
 const { formatted } = useCountdown()
@@ -54,7 +55,8 @@ async function open() {
     toast.add({
       title: 'Ouverture interrompue',
       description: errorMessage(e),
-      color: 'error',
+      color: 'primary',
+      icon: 'i-lucide-wifi-off',
     })
     void load()
   } finally {
@@ -89,13 +91,13 @@ async function open() {
         >{{ opening ? 'Ouverture…' : 'Ouvrir' }}</UButton
       >
 
-      <UAlert v-if="error" color="error" :description="error" /><UButton
+      <ErrorNotice
         v-if="error"
-        block
-        variant="outline"
-        @click="load"
-        >Réessayer</UButton
-      >
+        :description="error"
+        retry
+        :busy="loading"
+        @retry="load"
+      />
       <div
         class="stock-line"
         :aria-label="`${user?.boostersCount ?? '—'} paquets disponibles sur 5`"

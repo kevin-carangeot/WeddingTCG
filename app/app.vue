@@ -1,5 +1,8 @@
 <script setup lang="ts">
 const { identityError } = useUser()
+function reload() {
+  window.location.reload()
+}
 </script>
 <template>
   <UApp>
@@ -16,11 +19,13 @@ const { identityError } = useUser()
         ><span class="header-caption">La collection des invités</span>
       </header>
       <main id="main">
-        <UAlert
+        <ErrorNotice
           v-if="identityError"
-          color="error"
+          icon="i-lucide-shield-alert"
           :description="identityError"
-          class="mx-5 mt-6"
+          class="identity-notice"
+          retry
+          @retry="reload"
         /><NuxtPage v-else />
       </main>
       <BottomNavigation />

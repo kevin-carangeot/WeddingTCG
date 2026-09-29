@@ -53,6 +53,10 @@ a {
   text-align: center;
   padding: 16px 20px 0;
 }
+.identity-notice {
+  width: auto;
+  margin: 24px 20px;
+}
 .eyebrow {
   color: #b98895;
   font-size: 9px;

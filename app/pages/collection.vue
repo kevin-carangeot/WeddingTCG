@@ -6,6 +6,7 @@ import {
   COLLECTION_REWARD_NAME,
 } from '../../shared/collectionReward'
 import { errorMessage } from '../utils/errors'
+import ErrorNotice from '../components/ErrorNotice.vue'
 const { collection, refresh } = useCollection()
 const loading = ref(true)
 const error = ref<string | null>(null)
@@ -178,12 +179,14 @@ onUnmounted(() => {
         {{ collection ? displayCards.length : '—' }} invités</span
       ><span>{{ collection?.items.length ?? 0 }} cartes</span>
     </div>
-    <UAlert v-if="error" color="error" :description="error" /><UButton
+    <ErrorNotice
       v-if="error"
-      variant="outline"
-      @click="load"
-      >Réessayer</UButton
-    >
+      :description="error"
+      class="mb-6"
+      retry
+      :busy="loading"
+      @retry="load"
+    />
     <div v-if="loading && !collection" class="cards-grid">
       <USkeleton v-for="i in 6" :key="i" class="aspect-[3/4] rounded-xl" />
     </div>

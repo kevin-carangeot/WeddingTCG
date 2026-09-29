@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { CardDefinition, OwnedCard } from '../../shared/types/game'
 import { errorMessage } from '../utils/errors'
+import ErrorNotice from './ErrorNotice.vue'
 const props = defineProps<{ card: CardDefinition; items: OwnedCard[] }>()
 const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ claimed: [] }>()
@@ -76,7 +77,7 @@ async function give(item: OwnedCard) {
         alt="QR code pour récupérer la carte"
       />
       <p class="gift-waiting">En attente du scan…</p>
-      <UAlert v-if="error" color="warning" :description="error" />
+      <ErrorNotice v-if="error" :description="error" />
     </template>
     <template v-else>
       <p v-if="variants.length > 1" class="gift-copy">
@@ -87,14 +88,6 @@ async function give(item: OwnedCard) {
           busy ? 'Préparation du QR code…' : 'Le QR code n’a pas pu être créé.'
         }}
       </p>
-      <UButton
-        v-if="variants.length === 1 && creationError && variants[0]"
-        size="sm"
-        block
-        :loading="busy"
-        @click.stop="give(variants[0])"
-        >Réessayer</UButton
-      >
       <div v-if="variants.length > 1" class="gift-options">
         <UButton
           v-for="item in variants"
@@ -114,11 +107,14 @@ async function give(item: OwnedCard) {
           >
         </UButton>
       </div>
-      <UAlert
+      <ErrorNotice
         v-if="creationError"
         class="mt-4"
-        color="error"
+        icon="i-lucide-gift"
         :description="creationError"
+        :retry="variants.length === 1 && !!variants[0]"
+        :busy="busy"
+        @retry="variants[0] && give(variants[0])"
       />
     </template>
   </div>
