@@ -15,9 +15,9 @@ export function regenerateBoosters(
   }
 }
 export function drawBooster(cards: CardDefinition[], random: () => number) {
-  if (cards.length < 3)
+  const pool = cards.filter((card) => card.id !== 'guest-flo')
+  if (pool.length < 3)
     throw new Error('Au moins trois invités doivent être configurés.')
-  const pool = [...cards]
   const picked = Array.from({ length: 3 }, () => {
     const index = Math.floor(random() * pool.length)
     return { cardId: pool.splice(index, 1)[0]!.id, isHolographic: false }

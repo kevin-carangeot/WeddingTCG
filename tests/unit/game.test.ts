@@ -39,6 +39,15 @@ describe('global booster clock', () => {
   })
 })
 describe('draw', () => {
+  it('never draws a retired guest even if the database still contains it', () => {
+    const legacyCards = [
+      { id: 'guest-flo', name: 'Flo', description: '', imageUrl: '' },
+      ...cards.slice(0, 3),
+    ]
+    expect(
+      drawBooster(legacyCards, () => 0).map((card) => card.cardId),
+    ).toEqual(['0', '1', '2'])
+  })
   it('draws three distinct identities with unlimited reuse', () => {
     const first = drawBooster(cards, () => 0)
     expect(new Set(first.map((c) => c.cardId)).size).toBe(3)
