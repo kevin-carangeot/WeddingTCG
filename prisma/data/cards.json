@@ -350,13 +350,13 @@
   {
     "id": "guest-marie",
     "name": "Marie",
-    "description": "Témoin de la mariée et Amie des mariés\nL'amante de la mariée.",
+    "description": "Témoin et Amie des mariés\nL'amante de la mariée.",
     "imageUrl": "/images/marie.jpg"
   },
   {
     "id": "guest-romain",
     "name": "Romain",
-    "description": "Témoin du marié et Ami des mariés\nL'amant du marié.",
+    "description": "Témoin et Ami des mariés\nL'amant du marié.",
     "imageUrl": "/images/romain.jpg"
   },
   {
