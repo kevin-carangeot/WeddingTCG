@@ -8,21 +8,33 @@ const props = defineProps<{
 const emit = defineEmits<{ close: [] }>()
 const index = ref(0)
 const revealedThrough = ref(0)
+const transitioning = ref(false)
 const current = computed(() => props.cards[index.value])
 const definition = computed(() =>
   props.definitions.find((card) => card.id === current.value?.cardId),
 )
 function advance() {
+  if (transitioning.value) return
   if (revealedThrough.value < props.cards.length - 1) {
+    transitioning.value = true
     revealedThrough.value++
     index.value = revealedThrough.value
   } else emit('close')
 }
 function revisit(position: number) {
-  if (position >= 0 && position <= revealedThrough.value) index.value = position
+  if (
+    !transitioning.value &&
+    position >= 0 &&
+    position <= revealedThrough.value &&
+    position !== index.value
+  ) {
+    transitioning.value = true
+    index.value = position
+  }
 }
 function nextCard() {
-  if (index.value >= props.cards.length - 1) return
+  if (transitioning.value || index.value >= props.cards.length - 1) return
+  transitioning.value = true
   index.value++
   revealedThrough.value = Math.max(revealedThrough.value, index.value)
 }
@@ -34,6 +46,7 @@ function clickCard() {
     suppressClick = false
     return
   }
+  if (transitioning.value) return
   if (index.value === props.cards.length - 1) emit('close')
   else nextCard()
 }
@@ -44,7 +57,8 @@ function resetSwipe() {
   dragging.value = false
 }
 function beginSwipe(event: PointerEvent) {
-  if (event.button !== 0 || event.isPrimary === false) return
+  if (transitioning.value || event.button !== 0 || event.isPrimary === false)
+    return
   suppressClick = false
   resetSwipe()
   gesture = { x: event.clientX, y: event.clientY, id: event.pointerId }
@@ -101,7 +115,13 @@ function endSwipe(event: PointerEvent) {
           transform: `translateX(${dragX}px) rotate(${dragX * 0.025}deg)`,
         }"
       >
-        <Transition name="reveal" mode="out-in" appear>
+        <Transition
+          name="reveal"
+          mode="out-in"
+          appear
+          @before-enter="transitioning = true"
+          @after-enter="transitioning = false"
+        >
           <div
             v-if="current && definition"
             :key="current.id"
@@ -145,6 +165,7 @@ function endSwipe(event: PointerEvent) {
     <UButton
       size="xl"
       block
+      :disabled="transitioning"
       :label="
         revealedThrough < cards.length - 1 ? 'Carte suivante' : 'Terminer'
       "

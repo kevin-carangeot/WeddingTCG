@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest'
+import { Transition, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import BoosterReveal from '../../app/components/BoosterReveal.vue'
 const cards = [0, 1, 2].map((i) => ({
@@ -33,6 +34,12 @@ function reveal() {
     },
   })
 }
+async function finishAnimation(wrapper: ReturnType<typeof reveal>) {
+  const afterEnter = wrapper.findComponent(Transition).props('onAfterEnter') as
+    ((element: Element) => void) | undefined
+  afterEnter?.(document.createElement('div'))
+  await nextTick()
+}
 it('shows the first card immediately, then advances only on click in API order', async () => {
   vi.useFakeTimers()
   const wrapper = reveal()
@@ -43,13 +50,30 @@ it('shows the first card immediately, then advances only on click in API order',
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
   await wrapper.get('button').trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await finishAnimation(wrapper)
   await wrapper.get('button').trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
   expect(wrapper.get('button').text()).toContain('Terminer')
+  await finishAnimation(wrapper)
   await wrapper.get('button').trigger('click')
   expect(wrapper.emitted('close')).toHaveLength(1)
   wrapper.unmount()
   vi.useRealTimers()
+})
+it('ignores a second advance while the next card is still appearing', async () => {
+  const wrapper = reveal()
+  await wrapper.get('button').trigger('click')
+  await wrapper.get('button').trigger('click')
+  await wrapper.get('[data-test="card"]').trigger('click')
+  await wrapper
+    .get('.reveal-card-space')
+    .trigger('keydown', { key: 'ArrowRight' })
+  await swipe(wrapper, 180, 60)
+  expect(wrapper.text()).toContain('2 / 3')
+  await finishAnimation(wrapper)
+  await wrapper.get('button').trigger('click')
+  expect(wrapper.text()).toContain('3 / 3')
+  wrapper.unmount()
 })
 
 async function swipe(
@@ -78,13 +102,17 @@ it('advances one card per card click, including after revisiting, and closes on 
   const wrapper = reveal()
   await wrapper.get('[data-test="card"]').trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await finishAnimation(wrapper)
   await swipe(wrapper, 60, 180)
   await wrapper.get('.reveal-card-space').trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
+  await finishAnimation(wrapper)
   await wrapper.get('[data-test="card"]').trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await finishAnimation(wrapper)
   await wrapper.get('[data-test="card"]').trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  await finishAnimation(wrapper)
   await wrapper.get('[data-test="card"]').trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
   expect(wrapper.emitted('close')).toHaveLength(1)
@@ -104,12 +132,16 @@ it('swipes forward to reveal the next card and backward to revisit cards', async
   const wrapper = reveal()
   await swipe(wrapper, 180, 60)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await finishAnimation(wrapper)
   await swipe(wrapper, 60, 180)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
+  await finishAnimation(wrapper)
   await wrapper.get('button').trigger('click')
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  await finishAnimation(wrapper)
   await swipe(wrapper, 60, 180)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await finishAnimation(wrapper)
   expect(wrapper.get('button').text()).toContain('Terminer')
   await swipe(wrapper, 180, 60)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
@@ -120,6 +152,7 @@ it('swipes forward to reveal the next card and backward to revisit cards', async
 it('ignores taps and vertical swipes and allows accessible arrow key navigation', async () => {
   const wrapper = reveal()
   await wrapper.get('button').trigger('click')
+  await finishAnimation(wrapper)
   await swipe(wrapper, 100, 110)
   await swipe(wrapper, 60, 180, 200)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
@@ -127,14 +160,17 @@ it('ignores taps and vertical swipes and allows accessible arrow key navigation'
     .get('.reveal-card-space')
     .trigger('keydown', { key: 'ArrowLeft' })
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 0')
+  await finishAnimation(wrapper)
   await wrapper
     .get('.reveal-card-space')
     .trigger('keydown', { key: 'ArrowRight' })
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 1')
+  await finishAnimation(wrapper)
   await wrapper
     .get('.reveal-card-space')
     .trigger('keydown', { key: 'ArrowRight' })
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
+  await finishAnimation(wrapper)
   await swipe(wrapper, 180, 60)
   expect(wrapper.get('[data-test="card"]').text()).toBe('Guest 2')
   expect(wrapper.emitted('close')).toBeUndefined()
@@ -199,11 +235,13 @@ it('adds the sparkle burst only when a holographic card is revealed', async () =
   expect(wrapper.find('.reveal-holo-burst').exists()).toBe(false)
   await wrapper.get('button').trigger('click')
   expect(wrapper.find('.reveal-holo-burst').exists()).toBe(false)
+  await finishAnimation(wrapper)
   await wrapper.get('button').trigger('click')
   expect(wrapper.get('.reveal-holo-burst').attributes('aria-hidden')).toBe(
     'true',
   )
   expect(wrapper.findAll('.reveal-holo-spark')).toHaveLength(12)
+  await finishAnimation(wrapper)
   await wrapper
     .get('.reveal-card-space')
     .trigger('keydown', { key: 'ArrowLeft' })
