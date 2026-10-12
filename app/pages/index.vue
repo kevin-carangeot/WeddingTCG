@@ -21,6 +21,7 @@ onBeforeUnmount(() => {
   disposed = true
 })
 const error = ref<string | null>(null)
+const thankYouOpen = ref(false)
 const revealOpen = ref(false)
 const revealed = ref<OwnedCard[]>([])
 const toast = useToast()
@@ -29,6 +30,13 @@ async function load() {
   error.value = null
   try {
     await refresh()
+    if (disposed) return
+    const storageKey = `wedding-tcg:thank-you:${user.value?.id}`
+    try {
+      thankYouOpen.value = localStorage.getItem(storageKey) !== 'seen'
+    } catch {
+      thankYouOpen.value = true
+    }
   } catch (e) {
     error.value = errorMessage(e)
   } finally {
@@ -36,6 +44,15 @@ async function load() {
   }
 }
 onMounted(load)
+function closeThankYou() {
+  thankYouOpen.value = false
+  if (!user.value) return
+  try {
+    localStorage.setItem(`wedding-tcg:thank-you:${user.value.id}`, 'seen')
+  } catch {
+    // The message remains dismissible even if browser storage is unavailable.
+  }
+}
 async function open() {
   if (unavailable.value || revealOpen.value) return
   opening.value = true
@@ -67,6 +84,40 @@ async function open() {
 </script>
 <template>
   <section class="home-page">
+    <UModal
+      v-model:open="thankYouOpen"
+      title="Merci du fond du cœur"
+      :dismissible="false"
+      :close="false"
+      :ui="{ content: 'thank-you-modal' }"
+    >
+      <template #body>
+        <div class="thank-you-message">
+          <UIcon
+            name="i-lucide-heart"
+            class="thank-you-modal-icon"
+            aria-hidden="true"
+          />
+          <p>
+            Merci d’avoir pris part à notre jeu et d’avoir partagé cette journée
+            avec nous. Nous avons vu que ce petit jeu vous a beaucoup plu, et
+            nous espérons que vous avez passé un agréable moment à ouvrir vos
+            paquets, découvrir vos cartes et les partager entre vous.
+          </p>
+          <p>
+            Nous sommes si heureux de vous avoir eus à nos côtés pour ce moment
+            important. Merci pour votre présence, votre affection et tous ces
+            instants partagés. Nous garderons longtemps en mémoire la joie et
+            l’énergie que vous avez apportées à cette journée. Vous avez rendu
+            ce jour inoubliable !
+          </p>
+          <p class="thank-you-signature">On vous aime.<br />Aurore et Kévin</p>
+          <UButton color="primary" block @click="closeThankYou">
+            Retour au jeu
+          </UButton>
+        </div>
+      </template>
+    </UModal>
     <div class="page-intro">
       <p class="eyebrow">UN JOUR UNIQUE. DES VISAGES INOUBLIABLES.</p>
       <h1 class="hero-title">Attrapez-les tous !</h1>
