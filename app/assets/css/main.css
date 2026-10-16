@@ -49,29 +49,6 @@ a {
   color: #ca8798;
   vertical-align: middle;
 }
-.thank-you-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 20px 20px 0;
-  padding: 14px 16px;
-  border: 1px solid #ca87984d;
-  border-radius: 12px;
-  background: linear-gradient(120deg, #ca879821, #ca87980c);
-  color: #e8dedf;
-  font-size: 13px;
-  line-height: 1.6;
-}
-.thank-you-banner p {
-  margin: 0;
-}
-.thank-you-icon {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  color: #ca8798;
-}
 .thank-you-modal {
   width: min(440px, calc(100vw - 32px));
   border: 1px solid #ca879855;

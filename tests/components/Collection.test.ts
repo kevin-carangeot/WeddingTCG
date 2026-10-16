@@ -155,6 +155,92 @@ const couple = {
   description: 'Les mariés\nLes stars du jour',
   imageUrl: '/images/aurore-kevin.jpeg',
 }
+const finale = {
+  id: 'reward-mariage-final',
+  name: 'Le grand final',
+  description: 'La photo des mariés',
+  imageUrl: '/images/mariage_final.jpeg',
+}
+
+it('celebrates the holographic finale once and counts both secret cards', async () => {
+  const original = collection.value
+  collection.value = {
+    user: original.user,
+    cards: [...cards, couple, finale],
+    items: [...cards, couple, finale].map((card) => ({
+      cardId: card.id,
+      isHolographic: true,
+    })),
+  }
+  try {
+    const wrapper = mountCollection()
+    await flushPromises()
+    expect(names(wrapper)[0]).toContain('Le grand final')
+    expect(names(wrapper)[1]).toContain('Aurore & Kévin')
+    expect(names(wrapper)[1]).not.toContain('Mariage')
+    for (const sort of ['alphabetical', 'rarity', 'owned', 'quantity']) {
+      await wrapper.get('select').setValue(sort)
+      expect(names(wrapper)[0]).toContain('Le grand final')
+      expect(names(wrapper)[1]).toContain('Aurore & Kévin')
+      expect(names(wrapper)[1]).not.toContain('Mariage')
+    }
+    expect(wrapper.get('.collection-summary').text()).toContain('6 / 6 cartes')
+    const dialog = wrapper.get('[role="dialog"]')
+    expect(dialog.text()).toContain('Tu es un sacré geek !')
+    expect(dialog.text()).toContain(
+      'Ta collection est complète ; notre aventure de mariés, elle, ne fait que commencer.',
+    )
+    expect(dialog.text()).toContain(
+      'Merci d’avoir mis autant de cœur dans cette collection que de joie dans notre mariage.',
+    )
+    expect(dialog.text()).toContain(
+      'Merci d’avoir fait briller notre histoire. ❤️',
+    )
+    expect(dialog.find('[aria-label="Offrir la carte"]').exists()).toBe(false)
+    await dialog.get('[aria-label="Fermer"]').trigger('click')
+    wrapper.unmount()
+    const revisited = mountCollection()
+    await flushPromises()
+    expect(revisited.find('[role="dialog"]').exists()).toBe(false)
+    revisited.unmount()
+  } finally {
+    collection.value = original
+  }
+})
+
+it('celebrates the finale again when a new copy is earned after the previous one was removed', async () => {
+  const original = collection.value
+  collection.value = {
+    user: original.user,
+    cards: [...cards, couple, finale],
+    items: [
+      ...cards.map((card) => ({ cardId: card.id, isHolographic: true })),
+      { cardId: couple.id, isHolographic: true },
+      { id: 'finale-first', cardId: finale.id, isHolographic: true },
+    ],
+  }
+  try {
+    const first = mountCollection()
+    await flushPromises()
+    expect(first.get('[role="dialog"]').text()).toContain('Le grand final')
+    expect(first.get('.collection-confetti').findAll('span')).toHaveLength(24)
+    first.unmount()
+
+    collection.value = {
+      ...collection.value,
+      items: collection.value.items.map((item) =>
+        item.cardId === finale.id ? { ...item, id: 'finale-second' } : item,
+      ),
+    }
+    const second = mountCollection()
+    await flushPromises()
+    expect(second.get('[role="dialog"]').text()).toContain('Le grand final')
+    expect(second.get('.collection-confetti').findAll('span')).toHaveLength(24)
+    second.unmount()
+  } finally {
+    collection.value = original
+  }
+})
 
 it('reveals the couple reward only when every distinct card is owned, and celebrates once', async () => {
   const original = collection.value
@@ -170,11 +256,12 @@ it('reveals the couple reward only when every distinct card is owned, and celebr
     const wrapper = mountCollection()
     await flushPromises()
     const dialog = wrapper.get('[role="dialog"]')
-    expect(names(wrapper)[0]).toContain("Mariage d'Aurore & Kévin")
+    expect(names(wrapper)[0]).toContain('Aurore & Kévin')
+    expect(names(wrapper)[0]).not.toContain('Mariage')
     expect(dialog.text()).not.toContain('Collection complète')
     expect(dialog.find('[aria-label="Offrir la carte"]').exists()).toBe(false)
     expect(dialog.find('card-gift-back-stub').exists()).toBe(false)
-    expect(dialog.text()).toContain("Mariage d'Aurore & Kévin")
+    expect(dialog.text()).toContain('Aurore & Kévin')
     expect(dialog.text()).toContain('10.10.2026')
     expect(dialog.text()).toContain(
       'Bravo, tu as réuni tout le monde. Merci de faire partie de notre histoire. ❤️',
@@ -182,7 +269,8 @@ it('reveals the couple reward only when every distinct card is owned, and celebr
     await dialog.get('[aria-label="Fermer"]').trigger('click')
     for (const sort of ['alphabetical', 'rarity', 'owned', 'quantity']) {
       await wrapper.get('select').setValue(sort)
-      expect(names(wrapper)[0]).toContain("Mariage d'Aurore & Kévin")
+      expect(names(wrapper)[0]).toContain('Aurore & Kévin')
+      expect(names(wrapper)[0]).not.toContain('Mariage')
     }
     await wrapper.get('#card-front-guest-aurore-kevin').trigger('click')
     expect(wrapper.get('[role="dialog"]').text()).toContain(
@@ -238,7 +326,7 @@ it('keeps the secret card and its slot hidden before discovery', async () => {
     expect(wrapper.find('#collection-card-guest-aurore-kevin').exists()).toBe(
       false,
     )
-    expect(wrapper.get('.collection-summary').text()).toContain('/ 4 invités')
+    expect(wrapper.get('.collection-summary').text()).toContain('3 / 5 cartes')
     wrapper.unmount()
   } finally {
     collection.value = original

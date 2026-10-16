@@ -1,6 +1,7 @@
 import { createError } from 'h3'
 import { withUser } from './transactions'
 import { ownedCard, userState } from './dto'
+import { REWARD_IDS } from '../../shared/collectionReward'
 export async function createGift(userId: string, collectionId: string) {
   return withUser(userId, async (tx) => {
     await tx.$queryRaw`SELECT id FROM "Collection" WHERE id = ${collectionId}::uuid FOR UPDATE`
@@ -9,6 +10,11 @@ export async function createGift(userId: string, collectionId: string) {
       throw createError({
         statusCode: 403,
         statusMessage: 'Cette carte ne vous appartient pas.',
+      })
+    if (REWARD_IDS.includes(card.cardId))
+      throw createError({
+        statusCode: 403,
+        statusMessage: 'Cette carte secrète ne peut pas être offerte.',
       })
     const pending = await tx.gift.findFirst({
       where: { collectionId, status: 'PENDING' },
@@ -31,6 +37,11 @@ export async function claimGift(userId: string, giftId: string) {
     const card = await tx.collection.findUniqueOrThrow({
       where: { id: gift.collectionId },
     })
+    if (REWARD_IDS.includes(card.cardId))
+      throw createError({
+        statusCode: 403,
+        statusMessage: 'Cette carte secrète ne peut pas être offerte.',
+      })
     if (gift.status === 'CLAIMED') {
       if (card.userId === userId)
         return {

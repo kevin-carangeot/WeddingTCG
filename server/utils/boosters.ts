@@ -1,4 +1,4 @@
-import { COLLECTION_REWARD_ID } from '../../shared/collectionReward'
+import { REWARD_IDS } from '../../shared/collectionReward'
 import { randomInt } from 'node:crypto'
 import { createError } from 'h3'
 import { withUser } from './transactions'
@@ -12,7 +12,7 @@ export async function openBooster(id: string) {
         statusMessage: 'Aucun paquet disponible pour le moment.',
       })
     const definitions = await tx.card.findMany({
-      where: { id: { not: COLLECTION_REWARD_ID } },
+      where: { id: { notIn: REWARD_IDS } },
       orderBy: { id: 'asc' },
     })
     if (definitions.length < 3)

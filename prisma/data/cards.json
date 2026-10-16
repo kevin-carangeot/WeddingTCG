@@ -385,9 +385,15 @@
   },
   {
     "id": "guest-aurore-kevin",
-    "name": "Mariage d'Aurore & Kévin",
+    "name": "Aurore & Kévin",
     "description": "10.10.2026\nBravo, tu as réuni tout le monde. Merci de faire partie de notre histoire. ❤️",
     "imageUrl": "/images/aurore-kevin.jpeg"
+  },
+  {
+    "id": "reward-mariage-final",
+    "name": "Le grand final",
+    "description": "10.10.2026\nTu as réuni tous nos invités en holo. Tu es un sacré geek ! Ta collection est complète ; notre aventure de mariés, elle, ne fait que commencer. Merci d’avoir mis autant de cœur dans cette collection que de joie dans notre mariage. Merci d’avoir fait briller notre histoire. ❤️",
+    "imageUrl": "/images/mariage_final.jpeg"
   },
   {
     "id": "guest-leonardo",

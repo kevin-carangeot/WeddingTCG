@@ -4,6 +4,10 @@ import {
   COLLECTION_REWARD_ID,
   COLLECTION_REWARD_DESCRIPTION,
   COLLECTION_REWARD_NAME,
+  HOLO_REWARD_ID,
+  HOLO_REWARD_DESCRIPTION,
+  HOLO_REWARD_NAME,
+  REWARD_IDS,
 } from '../../shared/collectionReward'
 import { errorMessage } from '../utils/errors'
 import ErrorNotice from '../components/ErrorNotice.vue'
@@ -13,26 +17,36 @@ const error = ref<string | null>(null)
 const selectedId = ref<string | null>(null)
 const modalOpen = ref(false)
 const flipped = ref(false)
-const rewardCardId = COLLECTION_REWARD_ID
-const rewardUnlocked = ref(false)
+const celebratedInPage = new Map<string, string>()
 const displayCards = computed(() =>
   (collection.value?.cards ?? [])
-    .filter((card) => card.id !== rewardCardId || copies(card.id).length > 0)
+    .filter(
+      (card) => !REWARD_IDS.includes(card.id) || copies(card.id).length > 0,
+    )
     .map((card) =>
-      card.id === rewardCardId
+      card.id === COLLECTION_REWARD_ID
         ? {
             ...card,
             name: COLLECTION_REWARD_NAME,
             description: COLLECTION_REWARD_DESCRIPTION,
           }
-        : card,
+        : card.id === HOLO_REWARD_ID
+          ? {
+              ...card,
+              name: HOLO_REWARD_NAME,
+              description: HOLO_REWARD_DESCRIPTION,
+            }
+          : card,
     ),
 )
 const selectedCard = computed(() =>
   displayCards.value.find((card) => card.id === selectedId.value),
 )
 const selectedReward = computed(
-  () => selectedId.value === rewardCardId && rewardUnlocked.value,
+  () =>
+    selectedId.value !== null &&
+    REWARD_IDS.includes(selectedId.value) &&
+    copies(selectedId.value).length > 0,
 )
 const receivedCardId = useState<string | null>('received-card-id', () => null)
 const highlightedId = ref<string | null>(null)
@@ -61,8 +75,9 @@ const sortedCards = computed(() => {
       .map((card) => card.cardId),
   )
   return [...displayCards.value].sort((a, b) => {
-    const rewardOrder =
-      Number(b.id === rewardCardId) - Number(a.id === rewardCardId)
+    const rewardRank = (id: string) =>
+      id === HOLO_REWARD_ID ? 2 : id === COLLECTION_REWARD_ID ? 1 : 0
+    const rewardOrder = rewardRank(b.id) - rewardRank(a.id)
     if (rewardOrder) return rewardOrder
     if (sortBy.value === 'quantity') {
       const quantityOrder =
@@ -103,20 +118,34 @@ async function load() {
   try {
     await refresh()
     if (disposed) return
-    const storageKey = `wedding-tcg:collection-reward:${collection.value?.user.id}`
-    let alreadyCelebrated = rewardUnlocked.value
-    try {
-      alreadyCelebrated ||= localStorage.getItem(storageKey) === 'unlocked'
-    } catch {
-      // The reward still works when browser storage is unavailable.
-    }
-    rewardUnlocked.value = copies(rewardCardId).length > 0
-    if (rewardUnlocked.value && !alreadyCelebrated) {
-      select(rewardCardId)
+    const userId = collection.value?.user.id
+    const keys = [HOLO_REWARD_ID, COLLECTION_REWARD_ID].map((id) => ({
+      id,
+      key:
+        id === COLLECTION_REWARD_ID
+          ? `wedding-tcg:collection-reward:${userId}`
+          : `wedding-tcg:collection-reward:${id}:${userId}`,
+      marker:
+        id === HOLO_REWARD_ID ? (copies(id)[0]?.id ?? 'unlocked') : 'unlocked',
+    }))
+    const newlyUnlocked = keys.filter(({ id, key, marker }) => {
+      if (!copies(id).length || celebratedInPage.get(id) === marker)
+        return false
       try {
-        localStorage.setItem(storageKey, 'unlocked')
+        return localStorage.getItem(key) !== marker
       } catch {
-        // Keep the celebration remembered for this page visit.
+        return true
+      }
+    })
+    if (newlyUnlocked.length) {
+      select(newlyUnlocked[0]!.id)
+      for (const { id, key, marker } of newlyUnlocked) {
+        celebratedInPage.set(id, marker)
+        try {
+          localStorage.setItem(key, marker)
+        } catch {
+          /* Keep the celebration for this visit. */
+        }
       }
     }
   } catch (e) {
@@ -176,8 +205,8 @@ onUnmounted(() => {
     <div class="collection-summary">
       <span
         ><strong>{{ unique }}</strong> /
-        {{ collection ? displayCards.length : '—' }} invités</span
-      ><span>{{ collection?.items.length ?? 0 }} cartes</span>
+        {{ collection?.cards.length ?? '—' }} cartes</span
+      ><span>{{ collection?.items.length ?? 0 }} exemplaires</span>
     </div>
     <ErrorNotice
       v-if="error"
@@ -198,7 +227,8 @@ onUnmounted(() => {
         class="collection-card"
         :class="{
           'is-highlighted': highlightedId === card.id,
-          'is-collection-reward': rewardUnlocked && card.id === rewardCardId,
+          'is-collection-reward':
+            REWARD_IDS.includes(card.id) && copies(card.id).length > 0,
         }"
       >
         <UButton

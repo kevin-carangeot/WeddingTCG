@@ -33,6 +33,14 @@ it('rejects foreign ownership and nonexistent gifts', async () => {
   await expect(createGift(ids[1]!, collectionId)).rejects.toThrow()
   await expect(claimGift(ids[1]!, randomUUID())).rejects.toThrow()
 })
+it('does not allow secret reward cards to be gifted', async () => {
+  for (const cardId of ['guest-aurore-kevin', 'reward-mariage-final']) {
+    const item = await prisma.collection.create({
+      data: { userId: ids[0]!, cardId, isHolographic: true },
+    })
+    await expect(createGift(ids[0]!, item.id)).rejects.toThrow()
+  }
+})
 it('reuses concurrent pending gifts and rejects self claim', async () => {
   const results = await Promise.all([
     createGift(ids[0]!, collectionId),
