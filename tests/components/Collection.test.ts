@@ -186,12 +186,13 @@ it('celebrates the holographic finale once and counts both secret cards', async 
     }
     expect(wrapper.get('.collection-summary').text()).toContain('6 / 6 cartes')
     const dialog = wrapper.get('[role="dialog"]')
+    expect(dialog.text()).toContain('Félicitations, tu as fini le jeu.')
     expect(dialog.text()).toContain('Tu es un sacré geek !')
     expect(dialog.text()).toContain(
-      'Ta collection est complète ; notre aventure de mariés, elle, ne fait que commencer.',
+      'Merci d’avoir mis autant de cœur dans cette collection que de joie dans notre mariage.',
     )
     expect(dialog.text()).toContain(
-      'Merci d’avoir mis autant de cœur dans cette collection que de joie dans notre mariage.',
+      'Merci d’avoir partagé cette magnifique journée avec nous.',
     )
     expect(dialog.text()).toContain(
       'Merci d’avoir fait briller notre histoire. ❤️',
