@@ -29,7 +29,7 @@ Remplacer les entrées de `prisma/data/cards.json` par les invités réels, avec
 - 5 paquets au premier lancement; un nouveau paquet toutes les 15 minutes (:00, :15, :30, :45), maximum 5 en réserve.
 - Un paquet attribue 3 cartes différentes, avec un nombre illimité d'exemplaires entre les paquets.
 - Tant qu'il manque une version basique d'une carte disponible dans les paquets, seule la troisième carte a 25 % de chances d'être holographique.
-- Une fois toutes ces versions basiques obtenues, les deuxième et troisième cartes de chaque nouveau paquet ont chacune 35 % de chances d'être holographiques. Les deux tirages sont indépendants, ce qui donne 12,25 % de chances d'obtenir deux holographiques dans le même paquet.
+- Une fois toutes ces versions basiques obtenues, les cartes tirées en deuxième et troisième position ont chacune 35 % de chances d'être holographiques. Les deux tirages sont indépendants, ce qui donne 12,25 % de chances d'obtenir deux holographiques dans le même paquet. Si seule la carte tirée en deuxième position est holographique, elle est déplacée en dernière position pour être révélée à la fin.
 - Le premier personnage apparaît directement; les deux suivants sont révélés au clic ou par balayage vers la gauche. Les cartes découvertes peuvent être revues par balayage dans un écran plein, puis « Terminer » permet de revenir à l’accueil. Les cartes sont enregistrées dès l’ouverture.
 - Les dons transfèrent un exemplaire avec sa variante via `/claim?token=…`. Un QR en attente peut être retrouvé en sélectionnant le même exemplaire. Fermer la modale ne révoque pas le don.
 

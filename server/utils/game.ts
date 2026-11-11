@@ -30,5 +30,10 @@ export function drawBooster(
   const shinyDropRate = hasAllBasicCards ? 0.35 : 0.25
   picked[2]!.isHolographic = random() < shinyDropRate
   if (hasAllBasicCards) picked[1]!.isHolographic = random() < shinyDropRate
+  if (picked[1]!.isHolographic && !picked[2]!.isHolographic) {
+    const second = picked[1]!
+    picked[1] = picked[2]!
+    picked[2] = second
+  }
   return picked
 }

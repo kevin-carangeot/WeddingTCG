@@ -57,7 +57,7 @@ describe('draw', () => {
   it.each([
     [0.349, 0.349, [false, true, true]],
     [0.349, 0.35, [false, false, true]],
-    [0.35, 0.349, [false, true, false]],
+    [0.35, 0.349, [false, false, true]],
     [0.35, 0.35, [false, false, false]],
   ])(
     'rolls each shiny slot independently (%s, %s)',
@@ -71,6 +71,15 @@ describe('draw', () => {
       ).toEqual(expected)
     },
   )
+  it('moves a lone second-slot shiny to the last reveal without changing its identity', () => {
+    const ownedBasicIds = new Set(cards.map((card) => card.id))
+    const rolls = [0, 0, 0, 0.35, 0.349]
+    expect(drawBooster(cards, () => rolls.shift()!, ownedBasicIds)).toEqual([
+      { cardId: '0', isHolographic: false },
+      { cardId: '2', isHolographic: false },
+      { cardId: '1', isHolographic: true },
+    ])
+  })
   it('keeps one shiny slot when a basic card is missing', () => {
     const ownedBasicIds = new Set(cards.slice(1).map((card) => card.id))
     expect(
