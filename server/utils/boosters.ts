@@ -20,9 +20,16 @@ export async function openBooster(id: string) {
         statusCode: 503,
         statusMessage: 'Le jeu est en cours de préparation.',
       })
+    const basicCards = await tx.collection.findMany({
+      where: { userId: id, isHolographic: false },
+      distinct: ['cardId'],
+      select: { cardId: true },
+    })
+    const ownedBasicIds = new Set(basicCards.map((card) => card.cardId))
     const drawn = drawBooster(
       definitions,
       () => randomInt(0, 2 ** 32) / 2 ** 32,
+      ownedBasicIds,
     )
     const updated = await tx.user.update({
       where: { id },

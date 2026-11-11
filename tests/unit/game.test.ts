@@ -54,6 +54,29 @@ describe('draw', () => {
     expect(drawBooster(cards, () => 0)).toEqual(first)
     expect(cards).toHaveLength(8)
   })
+  it.each([
+    [0.349, 0.349, [false, true, true]],
+    [0.349, 0.35, [false, false, true]],
+    [0.35, 0.349, [false, true, false]],
+    [0.35, 0.35, [false, false, false]],
+  ])(
+    'rolls each shiny slot independently (%s, %s)',
+    (last, second, expected) => {
+      const ownedBasicIds = new Set(cards.map((card) => card.id))
+      const rolls = [0, 0, 0, last, second]
+      expect(
+        drawBooster(cards, () => rolls.shift()!, ownedBasicIds).map(
+          (c) => c.isHolographic,
+        ),
+      ).toEqual(expected)
+    },
+  )
+  it('keeps one shiny slot when a basic card is missing', () => {
+    const ownedBasicIds = new Set(cards.slice(1).map((card) => card.id))
+    expect(
+      drawBooster(cards, () => 0, ownedBasicIds).map((c) => c.isHolographic),
+    ).toEqual([false, false, true])
+  })
   it('only last card may be holographic at a strict 25 percent threshold', () => {
     expect(drawBooster(cards, () => 0.249).map((c) => c.isHolographic)).toEqual(
       [false, false, true],

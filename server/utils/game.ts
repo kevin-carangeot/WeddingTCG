@@ -14,14 +14,21 @@ export function regenerateBoosters(
     lastClaimedInterval: Math.max(lastInterval, currentInterval),
   }
 }
-export function drawBooster(cards: CardDefinition[], random: () => number) {
+export function drawBooster(
+  cards: CardDefinition[],
+  random: () => number,
+  ownedBasicIds: ReadonlySet<string> = new Set(),
+) {
   const pool = cards.filter((card) => card.id !== 'guest-flo')
   if (pool.length < 3)
     throw new Error('Au moins trois invités doivent être configurés.')
+  const hasAllBasicCards = pool.every((card) => ownedBasicIds.has(card.id))
   const picked = Array.from({ length: 3 }, () => {
     const index = Math.floor(random() * pool.length)
     return { cardId: pool.splice(index, 1)[0]!.id, isHolographic: false }
   })
-  picked[2]!.isHolographic = random() < 0.25
+  const shinyDropRate = hasAllBasicCards ? 0.35 : 0.25
+  picked[2]!.isHolographic = random() < shinyDropRate
+  if (hasAllBasicCards) picked[1]!.isHolographic = random() < shinyDropRate
   return picked
 }
