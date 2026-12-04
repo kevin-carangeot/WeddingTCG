@@ -2,6 +2,12 @@
 
 Jeu de cartes mobile pour les invités du mariage A & K. Nuxt 4, Vue 3, Nuxt UI/Tailwind, PostgreSQL et Prisma. Entrée sans compte : une identité UUID est conservée sur le téléphone.
 
+## Aperçu mobile
+
+![Écran d’accueil mobile : ouverture des paquets et navigation flottante](docs/images/home-mobile.png)
+
+L’accueil permet d’ouvrir les paquets disponibles. La barre flottante donne accès aux paquets, à la collection et au scanner de QR codes pour partager une carte. Chaque invité commence sans compte ; sa collection est associée au navigateur de son téléphone.
+
 ## Démarrage local
 
 Pré requis : Node.js 22.12+ et pnpm, Docker avec Compose (ou une base PostgreSQL accessible).
